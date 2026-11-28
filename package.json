@@ -13,7 +13,8 @@
     "test": "vitest run",
     "postinstall": "wxt prepare",
     "verify": "npm run build && node scripts/screenshot.mjs",
-    "build:pack": "python3 scripts/build_pack.py"
+    "build:pack": "python3 scripts/build_pack.py",
+    "build:icons": "node scripts/render_icons.mjs"
   },
   "devDependencies": {
     "jsdom": "^31.0.1",
@@ -21,5 +22,17 @@
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",
     "wxt": "^0.21.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jatinprajapati7869/wordtide.git"
+  },
+  "homepage": "https://github.com/Jatinprajapati7869/wordtide#readme",
+  "bugs": {
+    "url": "https://github.com/Jatinprajapati7869/wordtide/issues"
+  },
+  "author": "Jatin Prajapati",
+  "engines": {
+    "node": ">=20"
   }
 }
