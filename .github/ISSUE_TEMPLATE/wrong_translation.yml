@@ -1,0 +1,41 @@
+name: Wrong translation
+description: A word was swapped for something that does not fit.
+labels: [wrong translation, needs triage]
+body:
+  - type: input
+    id: word
+    attributes:
+      label: English word on the page
+      placeholder: staff
+    validations:
+      required: true
+  - type: input
+    id: shown
+    attributes:
+      label: What wordtide showed
+      placeholder: pentagrama
+    validations:
+      required: true
+  - type: textarea
+    id: sentence
+    attributes:
+      label: The sentence it appeared in
+      description: The context shows which meaning was intended.
+    validations:
+      required: true
+  - type: input
+    id: better
+    attributes:
+      label: A better word, if you know one
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong
+      options:
+        - Wrong meaning for this sentence
+        - Wrong gender or form
+        - Rare or odd word
+        - Offensive or unsuitable word
+        - Other
+    validations:
+      required: true

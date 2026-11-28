@@ -1,4 +1,11 @@
+<p align="center"><img src="assets/icon.svg" width="96" alt="wordtide icon"></p>
+
 # wordtide
+
+[![CI](https://github.com/Jatinprajapati7869/wordtide/actions/workflows/ci.yml/badge.svg)](https://github.com/Jatinprajapati7869/wordtide/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Word list: CC BY-SA 4.0](https://img.shields.io/badge/word%20list-CC%20BY--SA%204.0-lightgrey.svg)](NOTICE)
+[![Release](https://img.shields.io/github/v/release/Jatinprajapati7869/wordtide)](https://github.com/Jatinprajapati7869/wordtide/releases/latest)
 
 Swap a few words on the pages you already read into the language you're learning. Offline, adaptive, no account.
 
@@ -52,6 +59,8 @@ npm install
 npm run build        # writes output/wordtide-<version>-chrome.zip and -firefox.zip
 ```
 
+Prefer a prebuilt zip? Download it from [Releases](https://github.com/Jatinprajapati7869/wordtide/releases/latest) and load it the same way (unzip it first for Chrome).
+
 - **Chrome / Edge**: open `chrome://extensions`, turn on Developer mode, click **Load unpacked**, pick `output/chrome-mv3`.
 - **Firefox**: open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, pick `output/firefox-mv3/manifest.json`.
   Firefox may ask you to allow the extension on all sites before it runs.
@@ -86,6 +95,10 @@ npm run build:pack -- en_50k.txt en-es.sqlite3 es-en.sqlite3
 2. Better grammar fit: plurals, and articles that match the Spanish noun's gender.
 3. A review list of the words you're learning.
 4. More languages, chosen by whoever turns up to help.
+
+## Contributing
+
+Bug reports, bad-swap reports and language packs are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Known rough edges
 
