@@ -1,0 +1,12 @@
+.wordtide-word {
+  color: inherit;
+  background: rgba(15, 118, 110, 0.12);
+  border-bottom: 1.5px dotted #0f766e;
+  border-radius: 3px;
+  padding: 0 2px;
+  cursor: pointer;
+}
+.wordtide-word[data-state='learning'] {
+  background: rgba(217, 119, 6, 0.14);
+  border-bottom-color: #d97706;
+}

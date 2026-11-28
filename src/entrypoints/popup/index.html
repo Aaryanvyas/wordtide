@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>wordtide</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header><h1>wordtide</h1><span id="pack"></span></header>
+    <label class="row"><span>On</span><input type="checkbox" id="enabled" /></label>
+    <label class="row"><span>Off on <b id="site">this site</b></span><input type="checkbox" id="siteOff" /></label>
+    <label class="row"><span>Level</span>
+      <select id="level">
+        <option value="1">1 · Most common words</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6 · Rarest words</option>
+      </select>
+    </label>
+    <label class="row"><span>Words per page</span>
+      <select id="density">
+        <option value="low">A few</option>
+        <option value="medium">Some</option>
+        <option value="high">Lots</option>
+      </select>
+    </label>
+    <p class="stats"><b id="known">0</b> known · <b id="learning">0</b> learning</p>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

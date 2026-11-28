@@ -1,0 +1,25 @@
+{
+  "name": "wordtide",
+  "version": "0.1.0",
+  "description": "Swap a few words on the pages you read into the language you're learning. Offline, adaptive, no account.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt -b firefox",
+    "build": "wxt zip && wxt zip -b firefox",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "test": "vitest run",
+    "postinstall": "wxt prepare",
+    "verify": "npm run build && node scripts/screenshot.mjs",
+    "build:pack": "python3 scripts/build_pack.py"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1",
+    "playwright": "^1.65.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.5"
+  }
+}
