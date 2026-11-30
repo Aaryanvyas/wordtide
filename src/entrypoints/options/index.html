@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="manifest.open_in_tab" content="true" />
+    <title>wordtide settings</title>
+    <link rel="stylesheet" href="../../lib/page.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>wordtide settings</h1>
+      <p class="lead">Everything here is saved in this browser. Nothing is sent anywhere.</p>
+
+      <section aria-labelledby="h-reading">
+        <h2 id="h-reading">Reading</h2>
+        <label class="row"><span>Learn</span><select id="pack"></select></label>
+        <label class="row"><span>wordtide is on</span><input type="checkbox" id="enabled" /></label>
+        <label class="row">
+          <span>Level<p class="hint">Level 1 is the most common words. It goes up by itself as you mark words as known.</p></span>
+          <select id="level"></select>
+        </label>
+        <label class="row">
+          <span>Words per page</span>
+          <select id="density">
+            <option value="low">A few</option>
+            <option value="medium">Some</option>
+            <option value="high">Lots</option>
+          </select>
+        </label>
+      </section>
+
+      <section aria-labelledby="h-sites">
+        <h2 id="h-sites">Sites where wordtide is off</h2>
+        <p class="hint" id="sites-hint">Turning off a site also turns it off on its subdomains.</p>
+        <ul id="sites" class="chips" aria-labelledby="h-sites"></ul>
+        <form id="add-site" class="inline">
+          <label class="visually-hidden" for="site-input">Site to turn off</label>
+          <input type="text" id="site-input" placeholder="example.com" autocomplete="off" spellcheck="false" />
+          <button type="submit">Turn off here</button>
+        </form>
+        <p class="status" id="site-status" role="status"></p>
+      </section>
+
+      <section aria-labelledby="h-words">
+        <h2 id="h-words">Your words</h2>
+        <p class="hint">Words you marked in <b id="words-pack">this language</b>. Click one to take the mark back, so it can show up again.</p>
+        <h3>Known <span class="count" id="known-count">0</span></h3>
+        <ul id="known" class="chips" aria-label="Known words"></ul>
+        <h3>Still learning <span class="count" id="learning-count">0</span></h3>
+        <ul id="learning" class="chips" aria-label="Words you are still learning"></ul>
+      </section>
+
+      <section aria-labelledby="h-data">
+        <h2 id="h-data">Your data</h2>
+        <p class="hint">A backup holds your settings and every word you marked, in every language. Importing replaces what is here now.</p>
+        <div class="inline">
+          <button type="button" id="export">Export my data</button>
+          <button type="button" id="import">Import from a file…</button>
+          <input type="file" id="import-file" accept="application/json,.json" hidden />
+          <button type="button" id="reset" class="danger">Forget my words in this language</button>
+        </div>
+        <p class="status" id="data-status" role="status"></p>
+      </section>
+
+      <section aria-labelledby="h-about">
+        <h2 id="h-about">About</h2>
+        <p class="hint">wordtide <span id="version"></span> · <a href="https://github.com/Jatinprajapati7869/wordtide" target="_blank" rel="noreferrer">Source and issues</a> · <a href="https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE" target="_blank" rel="noreferrer">Word list sources and licenses</a> · <a href="./welcome.html">Show the welcome page</a></p>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

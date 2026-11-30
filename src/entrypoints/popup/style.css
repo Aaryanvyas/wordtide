@@ -7,3 +7,5 @@ select { font: inherit; max-width: 175px; }
 .stats b { color: #1d2433; }
 .sources { margin: 10px 0 0; font-size: 11px; color: #5b6475; }
 .sources a { color: #0f766e; }
+.more { margin: 10px 0 0; font-size: 13px; }
+.more a { color: #0f766e; }
