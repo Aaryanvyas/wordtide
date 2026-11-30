@@ -7,29 +7,29 @@
   </head>
   <body>
     <header><h1>wordtide</h1></header>
-    <label class="row"><span>Learn</span><select id="pack"></select></label>
-    <label class="row"><span>On</span><input type="checkbox" id="enabled" /></label>
-    <label class="row"><span>Off on <b id="site">this site</b></span><input type="checkbox" id="siteOff" /></label>
-    <label class="row"><span>Level</span>
+    <label class="row"><span data-i18n="learn">Learn</span><select id="pack"></select></label>
+    <label class="row"><span data-i18n="popupOn">On</span><input type="checkbox" id="enabled" /></label>
+    <label class="row"><span data-i18n-rich="popupOffOn"><b id="site" data-slot="site">this site</b></span><input type="checkbox" id="siteOff" /></label>
+    <label class="row"><span data-i18n="level">Level</span>
       <select id="level">
-        <option value="1">1 · Most common words</option>
+        <option value="1" data-i18n="levelMostCommon">1 · Most common words</option>
         <option value="2">2</option>
         <option value="3">3</option>
         <option value="4">4</option>
         <option value="5">5</option>
-        <option value="6">6 · Rarest words</option>
+        <option value="6" data-i18n="levelRarest">6 · Rarest words</option>
       </select>
     </label>
-    <label class="row"><span>Words per page</span>
+    <label class="row"><span data-i18n="perPage">Words per page</span>
       <select id="density">
-        <option value="low">A few</option>
-        <option value="medium">Some</option>
-        <option value="high">Lots</option>
+        <option value="low" data-i18n="densityLow">A few</option>
+        <option value="medium" data-i18n="densityMedium">Some</option>
+        <option value="high" data-i18n="densityHigh">Lots</option>
       </select>
     </label>
-    <p class="stats"><b id="known">0</b> known · <b id="learning">0</b> learning</p>
-    <p class="more"><a href="#" id="settings">Settings, your words and backup</a></p>
-    <p class="sources">Word lists from <a href="https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE" target="_blank" rel="noreferrer">JMdict, WikDict and FrequencyWords</a> (CC BY-SA 4.0).</p>
+    <p class="stats" data-i18n-rich="popupStats"><b id="known" data-slot="known">0</b><b id="learning" data-slot="learning">0</b></p>
+    <p class="more"><a href="#" id="settings" data-i18n="popupSettings">Settings, your words and backup</a></p>
+    <p class="sources" data-i18n-rich="popupSources"><a data-slot="link" data-i18n="popupSourcesLink" href="https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE" target="_blank" rel="noreferrer">JMdict, WikDict and FrequencyWords</a></p>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>

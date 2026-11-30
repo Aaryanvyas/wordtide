@@ -17,6 +17,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The popup, settings page, welcome page and word card are translated into Spanish and Japanese (machine translation, not yet reviewed by native speakers). The extension's name and description are localized too.
 - Turning off a site now also turns it off on its subdomains.
 - The English to Spanish word list now leaves out words whose meaning depends on the sentence ("staff", "feel", "nut"), picks the most common Spanish word, and drops names and adult terms.
 

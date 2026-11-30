@@ -1,0 +1,299 @@
+{
+  "extName": {
+    "message": "wordtide"
+  },
+  "extDescription": {
+    "message": "Cambia unas pocas palabras de las páginas que lees por el idioma que estás aprendiendo."
+  },
+  "packEnEs": {
+    "message": "Inglés → español"
+  },
+  "packEnJa": {
+    "message": "Inglés → japonés"
+  },
+  "learn": {
+    "message": "Aprender"
+  },
+  "level": {
+    "message": "Nivel"
+  },
+  "levelMostCommon": {
+    "message": "1 · Más comunes"
+  },
+  "levelRarest": {
+    "message": "6 · Menos comunes"
+  },
+  "perPage": {
+    "message": "Palabras por página"
+  },
+  "densityLow": {
+    "message": "Pocas"
+  },
+  "densityMedium": {
+    "message": "Algunas"
+  },
+  "densityHigh": {
+    "message": "Muchas"
+  },
+  "popupOn": {
+    "message": "Activado"
+  },
+  "popupOffOn": {
+    "message": "Desactivar en {site}"
+  },
+  "popupThisPage": {
+    "message": "esta página"
+  },
+  "popupStats": {
+    "message": "{known} sabidas · {learning} aprendiendo"
+  },
+  "popupSettings": {
+    "message": "Ajustes, tus palabras y copia de seguridad"
+  },
+  "popupSources": {
+    "message": "Listas de palabras de {link} (CC BY-SA 4.0)."
+  },
+  "popupSourcesLink": {
+    "message": "JMdict, WikDict y FrequencyWords"
+  },
+  "cardKnow": {
+    "message": "Ya la sé"
+  },
+  "cardLearning": {
+    "message": "Aún aprendiendo"
+  },
+  "cardOriginal": {
+    "message": "= $WORD$",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsTitle": {
+    "message": "Ajustes de wordtide"
+  },
+  "optionsLead": {
+    "message": "Todo se guarda en este navegador. No se envía nada a ningún sitio."
+  },
+  "optionsReading": {
+    "message": "Lectura"
+  },
+  "optionsOn": {
+    "message": "wordtide está activado"
+  },
+  "optionsLevelHint": {
+    "message": "El nivel 1 son las palabras más comunes. Sube solo a medida que marcas palabras como sabidas."
+  },
+  "optionsSitesHeading": {
+    "message": "Sitios donde wordtide está desactivado"
+  },
+  "optionsSitesHint": {
+    "message": "Al desactivar un sitio también se desactiva en sus subdominios."
+  },
+  "optionsSiteLabel": {
+    "message": "Sitio que desactivar"
+  },
+  "optionsSiteAdd": {
+    "message": "Desactivar aquí"
+  },
+  "optionsNone": {
+    "message": "Nada todavía"
+  },
+  "optionsWordsHeading": {
+    "message": "Tus palabras"
+  },
+  "optionsWordsHint": {
+    "message": "Palabras que marcaste en {pack}. Haz clic en una para quitar la marca y que pueda volver a aparecer."
+  },
+  "optionsKnown": {
+    "message": "Sabidas"
+  },
+  "optionsLearning": {
+    "message": "Aún aprendiendo"
+  },
+  "optionsKnownList": {
+    "message": "Palabras sabidas"
+  },
+  "optionsLearningList": {
+    "message": "Palabras que sigues aprendiendo"
+  },
+  "optionsDataHeading": {
+    "message": "Tus datos"
+  },
+  "optionsDataHint": {
+    "message": "Una copia de seguridad guarda tus ajustes y todas las palabras que marcaste, en todos los idiomas. Importar reemplaza lo que hay ahora."
+  },
+  "optionsExport": {
+    "message": "Exportar mis datos"
+  },
+  "optionsImport": {
+    "message": "Importar desde un archivo…"
+  },
+  "optionsReset": {
+    "message": "Olvidar mis palabras de este idioma"
+  },
+  "optionsAbout": {
+    "message": "Acerca de"
+  },
+  "optionsLinkSource": {
+    "message": "Código e incidencias"
+  },
+  "optionsLinkLicenses": {
+    "message": "Fuentes y licencias de las listas"
+  },
+  "optionsLinkWelcome": {
+    "message": "Mostrar la página de bienvenida"
+  },
+  "optionsSiteBack": {
+    "message": "wordtide vuelve a estar activado en $HOST$.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsTurnOnAt": {
+    "message": "Volver a activar wordtide en $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsSiteInvalid": {
+    "message": "Ese no es un nombre de sitio. Prueba con algo como example.com."
+  },
+  "optionsSiteAlready": {
+    "message": "wordtide ya está desactivado en $HOST$.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsSiteOff": {
+    "message": "wordtide está desactivado en $HOST$.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsTakeBack": {
+    "message": "Quitar la marca de «$WORD$»",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsBackupSaved": {
+    "message": "Copia guardada en tus descargas."
+  },
+  "optionsImportTooBig": {
+    "message": "Ese archivo es demasiado grande para ser una copia de wordtide."
+  },
+  "optionsImportConfirm": {
+    "message": "¿Reemplazar tus ajustes y marcas de palabras con esta copia ($COUNT$ palabras marcadas)?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsImported": {
+    "message": "Se importaron $COUNT$ palabras marcadas y tus ajustes.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsReadFail": {
+    "message": "No se pudo leer ese archivo."
+  },
+  "optionsResetConfirm": {
+    "message": "¿Olvidar todas las palabras que marcaste en $PACK$? Tu nivel y tus ajustes se mantienen.",
+    "placeholders": {
+      "pack": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsResetDone": {
+    "message": "Hecho. Se borraron tus palabras de este idioma."
+  },
+  "backupNotJson": {
+    "message": "No es una copia de wordtide: el archivo no es JSON válido."
+  },
+  "backupNotBackup": {
+    "message": "No es una copia de wordtide."
+  },
+  "backupWrongVersion": {
+    "message": "Esta copia la hizo otra versión de wordtide y no se puede leer."
+  },
+  "backupNoSettings": {
+    "message": "La copia no tiene ajustes."
+  },
+  "backupUnknownLanguage": {
+    "message": "La copia es de un idioma que esta versión no tiene."
+  },
+  "welcomeTitle": {
+    "message": "Te damos la bienvenida a wordtide"
+  },
+  "welcomeLead": {
+    "message": "Lee lo que ya lees. Unas pocas palabras a la vez se convierten al idioma que estás aprendiendo."
+  },
+  "welcomeTry": {
+    "message": "Pruébalo"
+  },
+  "welcomeTryHint": {
+    "message": "Haz clic en una palabra resaltada para ver su significado y marcarla. Pasa el cursor para ver el original."
+  },
+  "welcomeSetup": {
+    "message": "Configúralo"
+  },
+  "welcomeLearning": {
+    "message": "Estoy aprendiendo"
+  },
+  "welcomeHowMuch": {
+    "message": "¿Cuánto sabes?"
+  },
+  "welcomeStarting": {
+    "message": "Estoy empezando"
+  },
+  "welcomeBasics": {
+    "message": "Lo básico"
+  },
+  "welcomeLevelHint": {
+    "message": "El nivel 1 usa las palabras más comunes. wordtide te sube de nivel solo a medida que marcas palabras como sabidas."
+  },
+  "welcomeHow": {
+    "message": "Cómo funciona"
+  },
+  "welcomeStep1": {
+    "message": "Abre cualquier página en inglés. Se cambian unas pocas palabras, espaciadas para que el texto siga siendo legible."
+  },
+  "welcomeStep2": {
+    "message": "Haz clic en una palabra cambiada y elige {know} o {learning}."
+  },
+  "welcomeStep3": {
+    "message": "Usa el icono de la barra de herramientas para desactivar wordtide, o solo en un sitio. Hay más opciones en {settings}."
+  },
+  "welcomeSettingsLink": {
+    "message": "los ajustes"
+  },
+  "welcomePrivacy": {
+    "message": "{label} las listas de palabras están dentro de la extensión. Nada de lo que lees ni de lo que marcas sale de tu navegador."
+  },
+  "welcomePrivacyLabel": {
+    "message": "Privado por diseño:"
+  },
+  "welcomeStart": {
+    "message": "Empezar a leer"
+  },
+  "welcomeOpenSettings": {
+    "message": "Abrir ajustes"
+  }
+}

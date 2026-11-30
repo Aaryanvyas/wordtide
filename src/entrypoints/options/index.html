@@ -4,69 +4,69 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="manifest.open_in_tab" content="true" />
-    <title>wordtide settings</title>
+    <title data-i18n="optionsTitle">wordtide settings</title>
     <link rel="stylesheet" href="../../lib/page.css" />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <main>
-      <h1>wordtide settings</h1>
-      <p class="lead">Everything here is saved in this browser. Nothing is sent anywhere.</p>
+      <h1 data-i18n="optionsTitle">wordtide settings</h1>
+      <p class="lead" data-i18n="optionsLead">Everything here is saved in this browser. Nothing is sent anywhere.</p>
 
       <section aria-labelledby="h-reading">
-        <h2 id="h-reading">Reading</h2>
-        <label class="row"><span>Learn</span><select id="pack"></select></label>
-        <label class="row"><span>wordtide is on</span><input type="checkbox" id="enabled" /></label>
+        <h2 id="h-reading" data-i18n="optionsReading">Reading</h2>
+        <label class="row"><span data-i18n="learn">Learn</span><select id="pack"></select></label>
+        <label class="row"><span data-i18n="optionsOn">wordtide is on</span><input type="checkbox" id="enabled" /></label>
         <label class="row">
-          <span>Level<p class="hint">Level 1 is the most common words. It goes up by itself as you mark words as known.</p></span>
+          <span><span data-i18n="level">Level</span><p class="hint" data-i18n="optionsLevelHint">Level 1 is the most common words. It goes up by itself as you mark words as known.</p></span>
           <select id="level"></select>
         </label>
         <label class="row">
-          <span>Words per page</span>
+          <span data-i18n="perPage">Words per page</span>
           <select id="density">
-            <option value="low">A few</option>
-            <option value="medium">Some</option>
-            <option value="high">Lots</option>
+            <option value="low" data-i18n="densityLow">A few</option>
+            <option value="medium" data-i18n="densityMedium">Some</option>
+            <option value="high" data-i18n="densityHigh">Lots</option>
           </select>
         </label>
       </section>
 
       <section aria-labelledby="h-sites">
-        <h2 id="h-sites">Sites where wordtide is off</h2>
-        <p class="hint" id="sites-hint">Turning off a site also turns it off on its subdomains.</p>
+        <h2 id="h-sites" data-i18n="optionsSitesHeading">Sites where wordtide is off</h2>
+        <p class="hint" id="sites-hint" data-i18n="optionsSitesHint">Turning off a site also turns it off on its subdomains.</p>
         <ul id="sites" class="chips" aria-labelledby="h-sites"></ul>
         <form id="add-site" class="inline">
-          <label class="visually-hidden" for="site-input">Site to turn off</label>
+          <label class="visually-hidden" for="site-input" data-i18n="optionsSiteLabel">Site to turn off</label>
           <input type="text" id="site-input" placeholder="example.com" autocomplete="off" spellcheck="false" />
-          <button type="submit">Turn off here</button>
+          <button type="submit" data-i18n="optionsSiteAdd">Turn off here</button>
         </form>
         <p class="status" id="site-status" role="status"></p>
       </section>
 
       <section aria-labelledby="h-words">
-        <h2 id="h-words">Your words</h2>
-        <p class="hint">Words you marked in <b id="words-pack">this language</b>. Click one to take the mark back, so it can show up again.</p>
-        <h3>Known <span class="count" id="known-count">0</span></h3>
-        <ul id="known" class="chips" aria-label="Known words"></ul>
-        <h3>Still learning <span class="count" id="learning-count">0</span></h3>
-        <ul id="learning" class="chips" aria-label="Words you are still learning"></ul>
+        <h2 id="h-words" data-i18n="optionsWordsHeading">Your words</h2>
+        <p class="hint" data-i18n-rich="optionsWordsHint"><b id="words-pack" data-slot="pack">this language</b></p>
+        <h3><span data-i18n="optionsKnown">Known</span> <span class="count" id="known-count">0</span></h3>
+        <ul id="known" class="chips" data-i18n-label="optionsKnownList" aria-label="Known words"></ul>
+        <h3><span data-i18n="optionsLearning">Still learning</span> <span class="count" id="learning-count">0</span></h3>
+        <ul id="learning" class="chips" data-i18n-label="optionsLearningList" aria-label="Words you are still learning"></ul>
       </section>
 
       <section aria-labelledby="h-data">
-        <h2 id="h-data">Your data</h2>
-        <p class="hint">A backup holds your settings and every word you marked, in every language. Importing replaces what is here now.</p>
+        <h2 id="h-data" data-i18n="optionsDataHeading">Your data</h2>
+        <p class="hint" data-i18n="optionsDataHint">A backup holds your settings and every word you marked, in every language. Importing replaces what is here now.</p>
         <div class="inline">
-          <button type="button" id="export">Export my data</button>
-          <button type="button" id="import">Import from a file…</button>
+          <button type="button" id="export" data-i18n="optionsExport">Export my data</button>
+          <button type="button" id="import" data-i18n="optionsImport">Import from a file…</button>
           <input type="file" id="import-file" accept="application/json,.json" hidden />
-          <button type="button" id="reset" class="danger">Forget my words in this language</button>
+          <button type="button" id="reset" class="danger" data-i18n="optionsReset">Forget my words in this language</button>
         </div>
         <p class="status" id="data-status" role="status"></p>
       </section>
 
       <section aria-labelledby="h-about">
-        <h2 id="h-about">About</h2>
-        <p class="hint">wordtide <span id="version"></span> · <a href="https://github.com/Jatinprajapati7869/wordtide" target="_blank" rel="noreferrer">Source and issues</a> · <a href="https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE" target="_blank" rel="noreferrer">Word list sources and licenses</a> · <a href="./welcome.html">Show the welcome page</a></p>
+        <h2 id="h-about" data-i18n="optionsAbout">About</h2>
+        <p class="hint">wordtide <span id="version"></span> · <a href="https://github.com/Jatinprajapati7869/wordtide" target="_blank" rel="noreferrer" data-i18n="optionsLinkSource">Source and issues</a> · <a href="https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE" target="_blank" rel="noreferrer" data-i18n="optionsLinkLicenses">Word list sources and licenses</a> · <a href="./welcome.html" data-i18n="optionsLinkWelcome">Show the welcome page</a></p>
       </section>
     </main>
     <script type="module" src="./main.ts"></script>

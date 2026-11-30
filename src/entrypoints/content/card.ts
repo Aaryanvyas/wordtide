@@ -1,3 +1,4 @@
+import { t } from '../../lib/i18n';
 import type { WordState } from '@/lib/swap';
 
 const CSS = `
@@ -26,7 +27,7 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
   const reading = el('div', 'reading');
   const original = el('div', 'original');
   const row = el('div', 'row');
-  const buttons = { known: el('button', 'known', 'I know it'), learning: el('button', 'learning', 'Still learning') };
+  const buttons = { known: el('button', 'known', t('cardKnow')), learning: el('button', 'learning', t('cardLearning')) };
   row.append(buttons.known, buttons.learning);
   card.append(target, reading, original, row);
   card.hidden = true;
@@ -51,7 +52,7 @@ export function createCard(onMark: (el: HTMLElement, state: WordState) => Promis
     reading.textContent = el.dataset.reading ?? '';
     reading.hidden = !el.dataset.reading;
     reading.lang = el.lang;
-    original.textContent = `= ${el.dataset.original}`;
+    original.textContent = t('cardOriginal', el.dataset.original ?? '');
     const box = el.getBoundingClientRect();
     card.style.left = `${box.left + window.scrollX}px`;
     card.style.top = `${box.bottom + window.scrollY + 6}px`;

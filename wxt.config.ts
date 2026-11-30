@@ -5,8 +5,9 @@ export default defineConfig({
   outDir: 'output',
   manifestVersion: 3,
   manifest: ({ browser }) => ({
-    name: 'wordtide',
-    description: "Swap a few words on the pages you read into the language you're learning.",
+    name: '__MSG_extName__',
+    default_locale: 'en',
+    description: '__MSG_extDescription__',
     icons: { 16: 'icons/16.png', 32: 'icons/32.png', 48: 'icons/48.png', 128: 'icons/128.png' },
     permissions: ['storage', 'activeTab'],
     ...(browser === 'firefox' && {

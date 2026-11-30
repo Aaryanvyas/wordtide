@@ -1,0 +1,300 @@
+{
+  "extName": {
+    "message": "wordtide",
+    "description": "The product name. Not translated."
+  },
+  "extDescription": {
+    "message": "Swap a few words on the pages you read into the language you're learning."
+  },
+  "packEnEs": {
+    "message": "English → Spanish"
+  },
+  "packEnJa": {
+    "message": "English → Japanese"
+  },
+  "learn": {
+    "message": "Learn"
+  },
+  "level": {
+    "message": "Level"
+  },
+  "levelMostCommon": {
+    "message": "1 · Most common words"
+  },
+  "levelRarest": {
+    "message": "6 · Rarest words"
+  },
+  "perPage": {
+    "message": "Words per page"
+  },
+  "densityLow": {
+    "message": "A few"
+  },
+  "densityMedium": {
+    "message": "Some"
+  },
+  "densityHigh": {
+    "message": "Lots"
+  },
+  "popupOn": {
+    "message": "On"
+  },
+  "popupOffOn": {
+    "message": "Off on {site}"
+  },
+  "popupThisPage": {
+    "message": "this page"
+  },
+  "popupStats": {
+    "message": "{known} known · {learning} learning"
+  },
+  "popupSettings": {
+    "message": "Settings, your words and backup"
+  },
+  "popupSources": {
+    "message": "Word lists from {link} (CC BY-SA 4.0)."
+  },
+  "popupSourcesLink": {
+    "message": "JMdict, WikDict and FrequencyWords"
+  },
+  "cardKnow": {
+    "message": "I know it"
+  },
+  "cardLearning": {
+    "message": "Still learning"
+  },
+  "cardOriginal": {
+    "message": "= $WORD$",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsTitle": {
+    "message": "wordtide settings"
+  },
+  "optionsLead": {
+    "message": "Everything here is saved in this browser. Nothing is sent anywhere."
+  },
+  "optionsReading": {
+    "message": "Reading"
+  },
+  "optionsOn": {
+    "message": "wordtide is on"
+  },
+  "optionsLevelHint": {
+    "message": "Level 1 is the most common words. It goes up by itself as you mark words as known."
+  },
+  "optionsSitesHeading": {
+    "message": "Sites where wordtide is off"
+  },
+  "optionsSitesHint": {
+    "message": "Turning off a site also turns it off on its subdomains."
+  },
+  "optionsSiteLabel": {
+    "message": "Site to turn off"
+  },
+  "optionsSiteAdd": {
+    "message": "Turn off here"
+  },
+  "optionsNone": {
+    "message": "None yet"
+  },
+  "optionsWordsHeading": {
+    "message": "Your words"
+  },
+  "optionsWordsHint": {
+    "message": "Words you marked in {pack}. Click one to take the mark back, so it can show up again."
+  },
+  "optionsKnown": {
+    "message": "Known"
+  },
+  "optionsLearning": {
+    "message": "Still learning"
+  },
+  "optionsKnownList": {
+    "message": "Known words"
+  },
+  "optionsLearningList": {
+    "message": "Words you are still learning"
+  },
+  "optionsDataHeading": {
+    "message": "Your data"
+  },
+  "optionsDataHint": {
+    "message": "A backup holds your settings and every word you marked, in every language. Importing replaces what is here now."
+  },
+  "optionsExport": {
+    "message": "Export my data"
+  },
+  "optionsImport": {
+    "message": "Import from a file…"
+  },
+  "optionsReset": {
+    "message": "Forget my words in this language"
+  },
+  "optionsAbout": {
+    "message": "About"
+  },
+  "optionsLinkSource": {
+    "message": "Source and issues"
+  },
+  "optionsLinkLicenses": {
+    "message": "Word list sources and licenses"
+  },
+  "optionsLinkWelcome": {
+    "message": "Show the welcome page"
+  },
+  "optionsSiteBack": {
+    "message": "wordtide is back on at $HOST$.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsTurnOnAt": {
+    "message": "Turn wordtide back on at $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsSiteInvalid": {
+    "message": "That is not a site name. Try something like example.com."
+  },
+  "optionsSiteAlready": {
+    "message": "wordtide is already off at $HOST$.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsSiteOff": {
+    "message": "wordtide is off at $HOST$.",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsTakeBack": {
+    "message": "Take back the mark on “$WORD$”",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsBackupSaved": {
+    "message": "Backup saved to your downloads."
+  },
+  "optionsImportTooBig": {
+    "message": "That file is too big to be a wordtide backup."
+  },
+  "optionsImportConfirm": {
+    "message": "Replace your settings and word marks with this backup ($COUNT$ marked words)?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsImported": {
+    "message": "Imported $COUNT$ marked words and your settings.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsReadFail": {
+    "message": "Could not read that file."
+  },
+  "optionsResetConfirm": {
+    "message": "Forget every word you marked in $PACK$? Your level and settings stay.",
+    "placeholders": {
+      "pack": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsResetDone": {
+    "message": "Done. Your words in this language are cleared."
+  },
+  "backupNotJson": {
+    "message": "This is not a wordtide backup: the file is not valid JSON."
+  },
+  "backupNotBackup": {
+    "message": "This is not a wordtide backup."
+  },
+  "backupWrongVersion": {
+    "message": "This backup was made by a different version of wordtide and cannot be read."
+  },
+  "backupNoSettings": {
+    "message": "The backup has no settings."
+  },
+  "backupUnknownLanguage": {
+    "message": "The backup is for a language this version does not have."
+  },
+  "welcomeTitle": {
+    "message": "Welcome to wordtide"
+  },
+  "welcomeLead": {
+    "message": "Read what you already read. A few words at a time turn into the language you are learning."
+  },
+  "welcomeTry": {
+    "message": "Try it"
+  },
+  "welcomeTryHint": {
+    "message": "Click a highlighted word to see what it means and to mark it. Hover to see the original."
+  },
+  "welcomeSetup": {
+    "message": "Set it up"
+  },
+  "welcomeLearning": {
+    "message": "I am learning"
+  },
+  "welcomeHowMuch": {
+    "message": "How much do you know?"
+  },
+  "welcomeStarting": {
+    "message": "Just starting"
+  },
+  "welcomeBasics": {
+    "message": "The basics"
+  },
+  "welcomeLevelHint": {
+    "message": "Level 1 uses the most common words. wordtide moves you up by itself as you mark words as known."
+  },
+  "welcomeHow": {
+    "message": "How it works"
+  },
+  "welcomeStep1": {
+    "message": "Open any page in English. A few words are swapped, spaced out so the text stays readable."
+  },
+  "welcomeStep2": {
+    "message": "Click a swapped word, then choose {know} or {learning}."
+  },
+  "welcomeStep3": {
+    "message": "Use the toolbar icon to turn wordtide off, or off on one site. More choices are in {settings}."
+  },
+  "welcomeSettingsLink": {
+    "message": "settings"
+  },
+  "welcomePrivacy": {
+    "message": "{label} the word lists are inside the extension. Nothing you read, and nothing you mark, leaves your browser."
+  },
+  "welcomePrivacyLabel": {
+    "message": "Private by design:"
+  },
+  "welcomeStart": {
+    "message": "Start reading"
+  },
+  "welcomeOpenSettings": {
+    "message": "Open settings"
+  }
+}

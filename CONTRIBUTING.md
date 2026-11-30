@@ -96,6 +96,14 @@ A pack is a word list plus a pattern that matches one word in the source languag
 
 Languages that do not separate words with spaces (Japanese, Chinese) need a segmenter. Open an issue to discuss before building one.
 
+## Translating the interface
+
+The popup, settings page, welcome page, word card and the extension's name and description are translated through `browser.i18n`. English, Spanish and Japanese are there. **The Spanish and Japanese texts are machine-made and have not been checked by a native speaker.** A review is very welcome: change the text in `public/_locales/<language>/messages.json` and open a pull request.
+
+To add a language, copy `public/_locales/en/messages.json` to `public/_locales/<code>/messages.json` and translate the `message` values. Keep every `$PLACEHOLDER$` and every `{slot}` in the message, because the page puts values and links there. `npm test` checks that no message is missing or lost a placeholder. `npm run verify:i18n` opens the built extension once per language and checks each page.
+
+To use a message in code, add it to the English file first, then call `t('messageName')` from `src/lib/i18n.ts`, or in an HTML page put `data-i18n="messageName"` on the element. The word lists do not change with the interface language.
+
 ## Reporting a bad swap
 
 Open a "Wrong translation" issue. If you can, include the sentence it appeared in.

@@ -13,7 +13,17 @@ export interface Backup {
   progress: Partial<Record<PackId, Progress>>;
 }
 
-export class BackupError extends Error {}
+export type BackupErrorCode = 'notJson' | 'notBackup' | 'wrongVersion' | 'noSettings' | 'unknownLanguage';
+
+/** `code` lets the settings page show the message in the person's language. `message` is English, for logs and tests. */
+export class BackupError extends Error {
+  constructor(
+    readonly code: BackupErrorCode,
+    message: string,
+  ) {
+    super(message);
+  }
+}
 
 const MAX_SITES = 2000;
 const MAX_WORDS = 100_000;
@@ -39,15 +49,15 @@ export function parseBackup(text: string): Backup {
   try {
     raw = JSON.parse(text);
   } catch {
-    throw new BackupError('This is not a wordtide backup: the file is not valid JSON.');
+    throw new BackupError('notJson', 'This is not a wordtide backup: the file is not valid JSON.');
   }
-  if (!isRecord(raw) || raw.app !== 'wordtide') throw new BackupError('This is not a wordtide backup.');
-  if (raw.version !== 1) throw new BackupError('This backup was made by a different version of wordtide and cannot be read.');
+  if (!isRecord(raw) || raw.app !== 'wordtide') throw new BackupError('notBackup', 'This is not a wordtide backup.');
+  if (raw.version !== 1) throw new BackupError('wrongVersion', 'This backup was made by a different version of wordtide and cannot be read.');
   const s = raw.settings;
-  if (!isRecord(s)) throw new BackupError('The backup has no settings.');
+  if (!isRecord(s)) throw new BackupError('noSettings', 'The backup has no settings.');
 
   const pack = packIds.find((id) => id === s.pack);
-  if (!pack) throw new BackupError('The backup is for a language this version does not have.');
+  if (!pack) throw new BackupError('unknownLanguage', 'The backup is for a language this version does not have.');
   const density = DENSITIES.find((d) => d === s.density) ?? 'medium';
   const sites = Array.isArray(s.disabledSites) ? s.disabledSites.slice(0, MAX_SITES) : [];
   const disabledSites = [...new Set(sites.map((site) => (typeof site === 'string' ? normalizeHost(site) : null)).filter((h): h is string => h !== null))];

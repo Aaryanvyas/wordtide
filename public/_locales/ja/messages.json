@@ -1,0 +1,299 @@
+{
+  "extName": {
+    "message": "wordtide"
+  },
+  "extDescription": {
+    "message": "読んでいるページの数語を、学習中の言語に置き換えます。"
+  },
+  "packEnEs": {
+    "message": "英語 → スペイン語"
+  },
+  "packEnJa": {
+    "message": "英語 → 日本語"
+  },
+  "learn": {
+    "message": "学習する言語"
+  },
+  "level": {
+    "message": "レベル"
+  },
+  "levelMostCommon": {
+    "message": "1 · もっともよく使う語"
+  },
+  "levelRarest": {
+    "message": "6 · もっとも珍しい語"
+  },
+  "perPage": {
+    "message": "1ページの語数"
+  },
+  "densityLow": {
+    "message": "少なめ"
+  },
+  "densityMedium": {
+    "message": "ふつう"
+  },
+  "densityHigh": {
+    "message": "多め"
+  },
+  "popupOn": {
+    "message": "オン"
+  },
+  "popupOffOn": {
+    "message": "{site} ではオフ"
+  },
+  "popupThisPage": {
+    "message": "このページ"
+  },
+  "popupStats": {
+    "message": "覚えた語 {known} · 学習中 {learning}"
+  },
+  "popupSettings": {
+    "message": "設定・単語・バックアップ"
+  },
+  "popupSources": {
+    "message": "単語リストの出典: {link} (CC BY-SA 4.0)。"
+  },
+  "popupSourcesLink": {
+    "message": "JMdict、WikDict、FrequencyWords"
+  },
+  "cardKnow": {
+    "message": "覚えた"
+  },
+  "cardLearning": {
+    "message": "まだ勉強中"
+  },
+  "cardOriginal": {
+    "message": "= $WORD$",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsTitle": {
+    "message": "wordtide の設定"
+  },
+  "optionsLead": {
+    "message": "ここにあるものはすべてこのブラウザに保存されます。外部には何も送信されません。"
+  },
+  "optionsReading": {
+    "message": "閲覧"
+  },
+  "optionsOn": {
+    "message": "wordtide をオンにする"
+  },
+  "optionsLevelHint": {
+    "message": "レベル1はもっともよく使う語です。覚えた語を記録すると自動で上がります。"
+  },
+  "optionsSitesHeading": {
+    "message": "wordtide をオフにしているサイト"
+  },
+  "optionsSitesHint": {
+    "message": "サイトをオフにすると、そのサブドメインでもオフになります。"
+  },
+  "optionsSiteLabel": {
+    "message": "オフにするサイト"
+  },
+  "optionsSiteAdd": {
+    "message": "ここでオフにする"
+  },
+  "optionsNone": {
+    "message": "まだありません"
+  },
+  "optionsWordsHeading": {
+    "message": "あなたの単語"
+  },
+  "optionsWordsHint": {
+    "message": "{pack} で記録した単語です。クリックすると記録を取り消し、再び表示されるようになります。"
+  },
+  "optionsKnown": {
+    "message": "覚えた語"
+  },
+  "optionsLearning": {
+    "message": "勉強中"
+  },
+  "optionsKnownList": {
+    "message": "覚えた単語"
+  },
+  "optionsLearningList": {
+    "message": "勉強中の単語"
+  },
+  "optionsDataHeading": {
+    "message": "データ"
+  },
+  "optionsDataHint": {
+    "message": "バックアップには、設定とすべての言語で記録した単語が入ります。読み込むと現在の内容が置き換えられます。"
+  },
+  "optionsExport": {
+    "message": "データを書き出す"
+  },
+  "optionsImport": {
+    "message": "ファイルから読み込む…"
+  },
+  "optionsReset": {
+    "message": "この言語の単語の記録を消す"
+  },
+  "optionsAbout": {
+    "message": "このツールについて"
+  },
+  "optionsLinkSource": {
+    "message": "ソースと課題"
+  },
+  "optionsLinkLicenses": {
+    "message": "単語リストの出典とライセンス"
+  },
+  "optionsLinkWelcome": {
+    "message": "ウェルカムページを表示"
+  },
+  "optionsSiteBack": {
+    "message": "$HOST$ で wordtide を再びオンにしました。",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsTurnOnAt": {
+    "message": "$HOST$ で wordtide をオンに戻す",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsSiteInvalid": {
+    "message": "サイト名ではありません。example.com のように入力してください。"
+  },
+  "optionsSiteAlready": {
+    "message": "$HOST$ ではすでにオフです。",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsSiteOff": {
+    "message": "$HOST$ で wordtide をオフにしました。",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsTakeBack": {
+    "message": "「$WORD$」の記録を取り消す",
+    "placeholders": {
+      "word": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsBackupSaved": {
+    "message": "バックアップをダウンロードに保存しました。"
+  },
+  "optionsImportTooBig": {
+    "message": "ファイルが大きすぎて wordtide のバックアップではありません。"
+  },
+  "optionsImportConfirm": {
+    "message": "設定と単語の記録をこのバックアップで置き換えますか？（記録した単語 $COUNT$ 語）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsImported": {
+    "message": "記録した単語 $COUNT$ 語と設定を読み込みました。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsReadFail": {
+    "message": "そのファイルを読み込めませんでした。"
+  },
+  "optionsResetConfirm": {
+    "message": "$PACK$ で記録したすべての単語を消しますか？レベルと設定は残ります。",
+    "placeholders": {
+      "pack": {
+        "content": "$1"
+      }
+    }
+  },
+  "optionsResetDone": {
+    "message": "完了しました。この言語の単語の記録を消しました。"
+  },
+  "backupNotJson": {
+    "message": "wordtide のバックアップではありません。有効な JSON ではありません。"
+  },
+  "backupNotBackup": {
+    "message": "wordtide のバックアップではありません。"
+  },
+  "backupWrongVersion": {
+    "message": "このバックアップは別のバージョンの wordtide で作成されたため、読み込めません。"
+  },
+  "backupNoSettings": {
+    "message": "バックアップに設定が含まれていません。"
+  },
+  "backupUnknownLanguage": {
+    "message": "このバージョンにない言語のバックアップです。"
+  },
+  "welcomeTitle": {
+    "message": "wordtide へようこそ"
+  },
+  "welcomeLead": {
+    "message": "いつもの読み物をそのまま読むだけ。少しずつ、学習中の言語の単語に置き換わります。"
+  },
+  "welcomeTry": {
+    "message": "試してみる"
+  },
+  "welcomeTryHint": {
+    "message": "ハイライトされた単語をクリックすると意味が表示され、記録できます。カーソルを合わせると元の単語が見えます。"
+  },
+  "welcomeSetup": {
+    "message": "設定する"
+  },
+  "welcomeLearning": {
+    "message": "学習中の言語"
+  },
+  "welcomeHowMuch": {
+    "message": "どのくらい知っていますか？"
+  },
+  "welcomeStarting": {
+    "message": "これから始める"
+  },
+  "welcomeBasics": {
+    "message": "基本は分かる"
+  },
+  "welcomeLevelHint": {
+    "message": "レベル1はもっともよく使う語です。覚えた語を記録すると、wordtide が自動でレベルを上げます。"
+  },
+  "welcomeHow": {
+    "message": "使い方"
+  },
+  "welcomeStep1": {
+    "message": "英語のページを開くと、読みやすいように間隔をあけて数語が置き換わります。"
+  },
+  "welcomeStep2": {
+    "message": "置き換わった単語をクリックして、{know} か {learning} を選びます。"
+  },
+  "welcomeStep3": {
+    "message": "ツールバーのアイコンで wordtide をオフにしたり、サイトごとにオフにしたりできます。そのほかの設定は{settings}にあります。"
+  },
+  "welcomeSettingsLink": {
+    "message": "設定ページ"
+  },
+  "welcomePrivacy": {
+    "message": "{label}単語リストは拡張機能の中に入っています。読んだ内容も記録した単語も、ブラウザの外には出ません。"
+  },
+  "welcomePrivacyLabel": {
+    "message": "プライバシー重視の設計："
+  },
+  "welcomeStart": {
+    "message": "読み始める"
+  },
+  "welcomeOpenSettings": {
+    "message": "設定を開く"
+  }
+}

@@ -1,4 +1,5 @@
 import { browser } from 'wxt/browser';
+import { packLabel, localize, t } from '@/lib/i18n';
 import { PACKS, type Level, type PackId } from '@/lib/pack';
 import { getProgress, getSettings, setSettings } from '@/lib/store';
 import type { Density } from '@/lib/swap';
@@ -10,6 +11,8 @@ const siteOff = $<HTMLInputElement>('siteOff');
 const level = $<HTMLSelectElement>('level');
 const density = $<HTMLSelectElement>('density');
 
+localize();
+
 const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
 const host = tab?.url?.startsWith('http') ? new URL(tab.url).hostname : null;
 
@@ -17,7 +20,7 @@ async function show() {
   const settings = await getSettings();
   const progress = Object.values(await getProgress(settings.pack));
   pack.value = settings.pack;
-  $('site').textContent = host ?? 'this page';
+  $('site').textContent = host ?? t('popupThisPage');
   enabled.checked = settings.enabled;
   siteOff.disabled = host === null;
   siteOff.checked = host !== null && settings.disabledSites.includes(host);
@@ -28,7 +31,7 @@ async function show() {
 }
 
 pack.replaceChildren(
-  ...Object.values(PACKS).map((p) => Object.assign(document.createElement('option'), { value: p.id, textContent: p.label })),
+  ...(Object.keys(PACKS) as PackId[]).map((id) => Object.assign(document.createElement('option'), { value: id, textContent: packLabel(id) })),
 );
 pack.onchange = async () => {
   await setSettings({ pack: pack.value as PackId });

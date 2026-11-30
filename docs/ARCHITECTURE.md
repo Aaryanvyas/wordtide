@@ -30,6 +30,8 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `src/entrypoints/content/index.ts` | The content script. Plans and applies swaps, restores the page, watches for new content, opens the card on click. | Yes |
 | `src/entrypoints/content/card.ts` | The small card under a clicked word, in a shadow root so page styles do not leak in. Shows the target, its `reading` (kana for Japanese) and the original. | Yes |
 | `src/entrypoints/content/style.css` | How swapped words look on the page. | Yes |
+| `src/lib/i18n.ts` | `t(key, ...values)` returns a message in the browser's language, or English. `localize()` fills a page from its `data-i18n*` attributes, including sentences that hold links and bold text. Message names are a type, so a typo does not compile. | No |
+| `public/_locales/<language>/messages.json` | The interface texts: English, Spanish, Japanese. `default_locale` is `en`, and the manifest's name and description use them too. | No |
 | `src/lib/sites.ts` | `normalizeHost` turns what a person types into a host name. `isSiteDisabled` matches a site and its subdomains. | No |
 | `src/lib/backup.ts` | The backup file: `createBackup`, and `parseBackup`, which refuses files that are not wordtide backups and drops what it does not recognise inside real ones. | No |
 | `src/entrypoints/background.ts` | Opens the welcome page on a fresh install. Nothing else runs in the background. | No |
@@ -56,6 +58,8 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `test/dom.test.ts` | Applying and restoring swaps in jsdom, and which nodes are skipped |
 | `test/store.test.ts` | Settings, per-language levels, the 0.1.0 migration, word marks (with `browser.storage` mocked) |
 | `test/sites.test.ts`, `test/backup.test.ts`, `test/store-data.test.ts` | Host names and subdomains, reading and refusing backup files, un-marking words, export then import |
+| `test/i18n.test.ts` | Every language has the same messages and placeholders, every message is used, a message in Spanish or Japanese shows up on a real page |
+| `scripts/i18n-check.mjs` | `npm run verify:i18n`: the built extension once per language, checking each page, the card and the manifest description |
 | `test/welcome.test.ts` | The welcome demo has swaps at the starting levels of every pack |
 | `test/pack.test.ts`, `test/japanese.test.ts` | Properties of the bundled word lists |
 | `scripts/screenshot.mjs` | Loads the built extension in headless Chromium and checks a sample article. Run with `npm run verify` |
