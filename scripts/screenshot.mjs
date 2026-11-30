@@ -3,7 +3,7 @@
 // Run after `npm run build`: node scripts/screenshot.mjs [outDir]
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
-import { readFileSync, mkdtempSync, mkdirSync } from 'node:fs';
+import { readFileSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -76,6 +76,85 @@ if (!(await page.locator('wordtide-card .reading').isVisible())) fail('card did 
 await page.screenshot({ path: join(outDir, 'word-card-japanese.png') });
 await ext.selectOption('#pack', 'en-es');
 await page.waitForFunction(() => document.querySelector('.wordtide-word')?.lang === 'es', null, { timeout: 5000 }).catch(() => fail('page did not switch back to Spanish'));
+
+// Options page: sites, words, export and import.
+const options = await context.newPage();
+await options.setViewportSize({ width: 900, height: 1250 });
+await options.goto(`chrome-extension://${id}/options.html`);
+await options.waitForSelector('#known button');
+await options.screenshot({ path: join(outDir, 'options.png') });
+await options.emulateMedia({ colorScheme: 'dark' });
+await options.screenshot({ path: join(outDir, 'options-dark.png') });
+await options.emulateMedia({ colorScheme: 'light' });
+
+await options.fill('#site-input', 'not a site');
+await options.click('#add-site button');
+if (!(await options.textContent('#site-status'))?.includes('not a site name')) fail('options accepted a bad site name');
+await options.fill('#site-input', `http://localhost:1/anything`);
+await options.click('#add-site button');
+await options.waitForSelector('#sites button');
+await page.waitForFunction(() => !document.querySelector('.wordtide-word'), null, { timeout: 5000 }).catch(() => fail('page still swapped after turning the site off in options'));
+console.log('site turned off in options: page restored');
+await options.click('#sites button');
+await page.waitForSelector('.wordtide-word', { timeout: 5000 }).catch(() => fail('page did not swap again after removing the site'));
+console.log('site removed in options: swaps are back');
+
+const knownBefore = await options.$$eval('#known button', (b) => b.map((x) => x.textContent.replace(' ×', '')));
+if (!knownBefore.includes(source)) fail(`"${source}" missing from the known list`);
+await options.locator('#known button', { hasText: source }).first().click();
+await options.waitForFunction((w) => ![...document.querySelectorAll('#known button')].some((b) => b.textContent.includes(w)), source, { timeout: 5000 }).catch(() => fail('word mark was not taken back'));
+console.log(`"${source}" taken back in options`);
+await options.locator('#known button').first().waitFor({ state: 'detached', timeout: 1000 }).catch(() => {});
+
+await ext.check('#enabled');
+await options.reload();
+const [download] = await Promise.all([options.waitForEvent('download'), options.click('#export')]);
+const exported = JSON.parse(readFileSync(await download.path(), 'utf8'));
+if (exported.app !== 'wordtide' || exported.version !== 1 || !exported.progress['en-es']) fail('export file looks wrong');
+else console.log(`exported ${download.suggestedFilename()}`);
+
+options.on('dialog', (d) => d.accept());
+const bad = join(mkdtempSync(join(tmpdir(), 'wordtide-import-')), 'bad.json');
+writeFileSync(bad, '{"hello":1}');
+await options.setInputFiles('#import-file', bad);
+await options.waitForFunction(() => document.getElementById('data-status').classList.contains('error'), null, { timeout: 5000 }).catch(() => fail('a bad import file was not refused'));
+console.log(`bad import refused: ${await options.textContent('#data-status')}`);
+
+exported.progress['en-es'] = { house: 'known', dog: 'learning' };
+const good = join(mkdtempSync(join(tmpdir(), 'wordtide-import-')), 'good.json');
+writeFileSync(good, JSON.stringify(exported));
+await options.setInputFiles('#import-file', good);
+await options.waitForFunction(() => document.getElementById('learning').textContent.includes('dog'), null, { timeout: 5000 }).catch(() => fail('import did not show the imported words'));
+await options.screenshot({ path: join(outDir, 'options-imported.png') });
+console.log('import replaced the word marks');
+await options.click('#reset');
+await options.waitForFunction(() => document.getElementById('known-count').textContent === '0', null, { timeout: 5000 }).catch(() => fail('reset did not clear the words'));
+console.log('reset cleared the words');
+
+// Welcome page: opened by the install, with a live demo.
+const welcome = context.pages().find((p) => p.url().endsWith('/welcome.html'));
+if (!welcome) fail('no welcome page opened on install');
+else {
+  await welcome.setViewportSize({ width: 900, height: 1000 });
+  await welcome.bringToFront();
+  await welcome.waitForSelector('#demo .wordtide-word');
+  const demoWords = () => welcome.$$eval('#demo .wordtide-word', (els) => els.map((el) => el.textContent));
+  const level1 = await demoWords();
+  await welcome.screenshot({ path: join(outDir, 'welcome.png') });
+  await welcome.check('input[name="know"][value="3"]');
+  await welcome.waitForFunction((before) => [...document.querySelectorAll('#demo .wordtide-word')].map((e) => e.textContent).join() !== before, level1.join());
+  await welcome.selectOption('#pack', 'en-ja');
+  await welcome.waitForFunction(() => document.querySelector('#demo .wordtide-word')?.lang === 'ja');
+  const jaDemo = await demoWords();
+  console.log(`welcome demo: ${level1.join(', ')} | level 3 Japanese: ${jaDemo.join(', ')}`);
+  if (level1.length < 3 || jaDemo.length < 3) fail('welcome demo has too few swaps');
+  await welcome.locator('#demo .wordtide-word').first().click();
+  if (!(await welcome.locator('wordtide-card .card').isVisible())) fail('card did not open on the welcome page');
+  await welcome.screenshot({ path: join(outDir, 'welcome-japanese.png') });
+  const saved = await ext.evaluate(async () => (await chrome.storage.local.get('settings')).settings);
+  if (saved.pack !== 'en-ja' || saved.levels['en-ja'] !== 3) fail(`welcome choices not saved: ${JSON.stringify(saved)}`);
+  await Promise.all([welcome.waitForEvent('close', { timeout: 3000 }), welcome.click('#done')]).catch(() => fail('"Start reading" did not close the welcome tab'));
+}
 
 await ext.uncheck('#enabled');
 await page.waitForTimeout(500);

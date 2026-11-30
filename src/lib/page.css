@@ -1,0 +1,29 @@
+/* Shared look for the extension's full-page screens (welcome and options). */
+:root {
+  --bg: #f6f8fb; --panel: #fff; --text: #1d2433; --muted: #5b6475; --line: #d5dae3;
+  --accent: #0f766e; --accent-text: #fff; --soft: rgba(15, 118, 110, .12); --warn: #b45309; --danger: #b42318;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #11161f; --panel: #1a212d; --text: #e8ecf3; --muted: #9aa5b8; --line: #2d3748;
+    --accent: #2dd4bf; --accent-text: #08201d; --soft: rgba(45, 212, 191, .16); --warn: #fbbf24; --danger: #f87171; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 28px; margin: 0 0 4px; color: var(--accent); }
+h2 { font-size: 17px; margin: 0 0 12px; }
+.lead { color: var(--muted); margin: 0 0 24px; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 0 0 16px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
+.row + .row { border-top: 1px solid var(--line); }
+.hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+select, input[type='text'] { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+button { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+button.danger { color: var(--danger); }
+button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--accent); }
+.wordtide-word { background: var(--soft); border-bottom: 1.5px dotted var(--accent); border-radius: 3px; padding: 0 2px; cursor: pointer; }
+.status { min-height: 1.4em; font-size: 13px; color: var(--muted); }
+.status.error { color: var(--danger); }

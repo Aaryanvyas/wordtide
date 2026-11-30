@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Welcome to wordtide</title>
+    <link rel="stylesheet" href="../../lib/page.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Welcome to wordtide</h1>
+      <p class="lead">Read what you already read. A few words at a time turn into the language you are learning.</p>
+
+      <section aria-labelledby="h-try">
+        <h2 id="h-try">Try it</h2>
+        <p class="demo" id="demo" lang="en"></p>
+        <p class="hint">Click a highlighted word to see what it means and to mark it. Hover to see the original.</p>
+      </section>
+
+      <section aria-labelledby="h-setup">
+        <h2 id="h-setup">Set it up</h2>
+        <label class="row"><span>I am learning</span><select id="pack"></select></label>
+        <fieldset class="row">
+          <legend class="visually-hidden">How much do you know?</legend>
+          <span>How much do you know?</span>
+          <span class="choices">
+            <label><input type="radio" name="know" value="1" checked /> Just starting</label>
+            <label><input type="radio" name="know" value="3" /> The basics</label>
+          </span>
+        </fieldset>
+        <p class="hint">Level 1 uses the most common words. wordtide moves you up by itself as you mark words as known.</p>
+      </section>
+
+      <section aria-labelledby="h-how">
+        <h2 id="h-how">How it works</h2>
+        <ol>
+          <li>Open any page in English. A few words are swapped, spaced out so the text stays readable.</li>
+          <li>Click a swapped word, then choose <b>I know it</b> or <b>Still learning</b>.</li>
+          <li>Use the toolbar icon to turn wordtide off, or off on one site. More choices are in <a href="./options.html">settings</a>.</li>
+        </ol>
+        <p class="hint"><b>Private by design:</b> the word lists are inside the extension. Nothing you read, and nothing you mark, leaves your browser.</p>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="primary" id="done">Start reading</button>
+        <a href="./options.html">Open settings</a>
+      </div>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -45,4 +45,10 @@ siteOff.onchange = async () => {
   await setSettings({ disabledSites: [...sites] });
 };
 
+$<HTMLAnchorElement>('settings').onclick = async (event) => {
+  event.preventDefault();
+  await browser.runtime.openOptionsPage();
+  window.close();
+};
+
 await show();

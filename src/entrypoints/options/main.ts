@@ -1,0 +1,110 @@
+import { browser } from 'wxt/browser';
+import { LEVELS, PACKS, type PackId } from '@/lib/pack';
+import { BackupError, parseBackup } from '@/lib/backup';
+import { normalizeHost } from '@/lib/sites';
+import { clearWord, exportBackup, getProgress, getSettings, importBackup, resetProgress, setSettings } from '@/lib/store';
+import type { Density } from '@/lib/swap';
+import type { Level } from '@/lib/pack';
+
+const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const pack = $<HTMLSelectElement>('pack');
+const level = $<HTMLSelectElement>('level');
+
+pack.replaceChildren(...Object.values(PACKS).map((p) => new Option(p.label, p.id)));
+level.replaceChildren(...LEVELS.map((l) => new Option(l === 1 ? '1 · Most common words' : l === 6 ? '6 · Rarest words' : String(l), String(l))));
+$('version').textContent = `v${browser.runtime.getManifest().version}`;
+
+function setStatus(id: string, text: string, error = false) {
+  const el = $(id);
+  el.textContent = text;
+  el.classList.toggle('error', error);
+}
+
+function chip(label: string, onClick: () => void, title: string) {
+  const li = document.createElement('li');
+  const button = Object.assign(document.createElement('button'), { type: 'button', textContent: label, title });
+  button.onclick = onClick;
+  li.append(button);
+  return li;
+}
+
+async function show() {
+  const settings = await getSettings();
+  const progress = await getProgress(settings.pack);
+  pack.value = settings.pack;
+  $<HTMLInputElement>('enabled').checked = settings.enabled;
+  level.value = String(settings.level);
+  $<HTMLSelectElement>('density').value = settings.density;
+
+  $('sites').replaceChildren(
+    ...settings.disabledSites.map((site) =>
+      chip(site, async () => {
+        await setSettings({ disabledSites: settings.disabledSites.filter((s) => s !== site) });
+        setStatus('site-status', `wordtide is back on at ${site}.`);
+      }, `Turn wordtide back on at ${site}`),
+    ),
+  );
+
+  $('words-pack').textContent = PACKS[settings.pack].label;
+  for (const state of ['known', 'learning'] as const) {
+    const words = Object.entries(progress).filter(([, s]) => s === state).map(([w]) => w).sort();
+    $(`${state}-count`).textContent = String(words.length);
+    $(state).replaceChildren(...words.map((w) => chip(w, () => clearWord(settings.pack, w), `Take back the mark on “${w}”`)));
+  }
+}
+
+pack.onchange = () => setSettings({ pack: pack.value as PackId });
+$<HTMLInputElement>('enabled').onchange = (e) => setSettings({ enabled: (e.target as HTMLInputElement).checked });
+level.onchange = () => setSettings({ level: Number(level.value) as Level });
+$<HTMLSelectElement>('density').onchange = (e) => setSettings({ density: (e.target as HTMLSelectElement).value as Density });
+
+$<HTMLFormElement>('add-site').onsubmit = async (event) => {
+  event.preventDefault();
+  const input = $<HTMLInputElement>('site-input');
+  const host = normalizeHost(input.value);
+  if (!host) return setStatus('site-status', 'That is not a site name. Try something like example.com.', true);
+  const { disabledSites } = await getSettings();
+  if (disabledSites.includes(host)) return setStatus('site-status', `wordtide is already off at ${host}.`);
+  await setSettings({ disabledSites: [...disabledSites, host] });
+  input.value = '';
+  setStatus('site-status', `wordtide is off at ${host}.`);
+};
+
+$('export').onclick = async () => {
+  const backup = await exportBackup();
+  const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }));
+  const link = Object.assign(document.createElement('a'), { href: url, download: `wordtide-backup-${backup.exportedAt.slice(0, 10)}.json` });
+  link.click();
+  URL.revokeObjectURL(url);
+  setStatus('data-status', 'Backup saved to your downloads.');
+};
+
+const file = $<HTMLInputElement>('import-file');
+$('import').onclick = () => file.click();
+file.onchange = async () => {
+  const chosen = file.files?.[0];
+  file.value = '';
+  if (!chosen) return;
+  try {
+    if (chosen.size > 10_000_000) throw new BackupError('That file is too big to be a wordtide backup.');
+    const backup = parseBackup(await chosen.text());
+    const words = Object.values(backup.progress).reduce((n, marks) => n + Object.keys(marks ?? {}).length, 0);
+    if (!confirm(`Replace your settings and word marks with this backup (${words} marked words)?`)) return;
+    await importBackup(backup);
+    setStatus('data-status', `Imported ${words} marked words and your settings.`);
+  } catch (error) {
+    setStatus('data-status', error instanceof BackupError ? error.message : 'Could not read that file.', true);
+  }
+};
+
+$('reset').onclick = async () => {
+  const { pack: id } = await getSettings();
+  if (!confirm(`Forget every word you marked in ${PACKS[id].label}? Your level and settings stay.`)) return;
+  await resetProgress(id);
+  setStatus('data-status', 'Done. Your words in this language are cleared.');
+};
+
+browser.storage.onChanged.addListener((_changes, area) => {
+  if (area === 'local') void show();
+});
+await show();

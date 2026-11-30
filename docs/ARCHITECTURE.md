@@ -30,6 +30,11 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `src/entrypoints/content/index.ts` | The content script. Plans and applies swaps, restores the page, watches for new content, opens the card on click. | Yes |
 | `src/entrypoints/content/card.ts` | The small card under a clicked word, in a shadow root so page styles do not leak in. Shows the target, its `reading` (kana for Japanese) and the original. | Yes |
 | `src/entrypoints/content/style.css` | How swapped words look on the page. | Yes |
+| `src/lib/sites.ts` | `normalizeHost` turns what a person types into a host name. `isSiteDisabled` matches a site and its subdomains. | No |
+| `src/lib/backup.ts` | The backup file: `createBackup`, and `parseBackup`, which refuses files that are not wordtide backups and drops what it does not recognise inside real ones. | No |
+| `src/entrypoints/background.ts` | Opens the welcome page on a fresh install. Nothing else runs in the background. | No |
+| `src/entrypoints/options/` | The settings page: language, level, density, sites where wordtide is off, your marked words (click one to take the mark back), export, import and reset. | Yes |
+| `src/entrypoints/welcome/` | The page shown once after install, with a live demo built from the real planner and DOM code. `demo.ts` holds the demo text, which `test/welcome.test.ts` checks swaps at the starting levels of every pack. | Yes |
 | `src/entrypoints/popup/` | The toolbar popup: language, on/off, off on this site, level, words per page, known and learning counts. | Yes |
 | `src/packs/*.json` | Generated word lists: `{ source, target, level, reading? }`. Do not edit by hand. | No |
 | `scripts/` | Python scripts that build the word lists, their reviewed `*-overrides.json` files, and the Playwright check (`screenshot.mjs`). | No |
@@ -50,5 +55,7 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `test/swap.test.ts` | The planner and `nextLevel`, with small fake packs |
 | `test/dom.test.ts` | Applying and restoring swaps in jsdom, and which nodes are skipped |
 | `test/store.test.ts` | Settings, per-language levels, the 0.1.0 migration, word marks (with `browser.storage` mocked) |
+| `test/sites.test.ts`, `test/backup.test.ts`, `test/store-data.test.ts` | Host names and subdomains, reading and refusing backup files, un-marking words, export then import |
+| `test/welcome.test.ts` | The welcome demo has swaps at the starting levels of every pack |
 | `test/pack.test.ts`, `test/japanese.test.ts` | Properties of the bundled word lists |
 | `scripts/screenshot.mjs` | Loads the built extension in headless Chromium and checks a sample article. Run with `npm run verify` |

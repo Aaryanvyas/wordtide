@@ -3,6 +3,7 @@ import { browser } from 'wxt/browser';
 import { defineContentScript } from 'wxt/utils/define-content-script';
 import { SWAP_CLASS, applySwaps, readableTextNodes, restore } from '@/lib/dom';
 import { PACKS } from '@/lib/pack';
+import { isSiteDisabled } from '@/lib/sites';
 import { getProgress, getSettings, markWord } from '@/lib/store';
 import { createPlanner, type Swap, type WordState } from '@/lib/swap';
 import { createCard } from './card';
@@ -27,7 +28,7 @@ export default defineContentScript({
       restore(document.body);
       plan = null;
       const settings = await getSettings();
-      if (!settings.enabled || settings.disabledSites.includes(location.hostname)) return;
+      if (!settings.enabled || isSiteDisabled(settings.disabledSites, location.hostname)) return;
       const progress = await getProgress(settings.pack);
       plan = createPlanner(PACKS[settings.pack], { ...settings, progress });
       swapIn(document.body);
