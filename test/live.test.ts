@@ -1,0 +1,211 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { SWAP_CLASS, applySwaps, readableTextNodes } from '../src/lib/dom';
+import { createLive, type Live } from '../src/lib/live';
+import { PACKS } from '../src/lib/pack';
+import { DENSITY, createPlanner } from '../src/lib/swap';
+
+/** A page wired the way the content script wires it, with the real planner and DOM code. */
+function wire(options: { cap?: number; href?: () => string; scan?: (node: Node) => number } = {}) {
+  const state = { plan: createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' }), swapped: 0, navigations: 0 };
+  const cap = options.cap ?? DENSITY.high.max;
+  const scan =
+    options.scan ??
+    ((root: Node) => {
+      let count = 0;
+      for (const node of readableTextNodes(root)) {
+        const swaps = state.plan(node.data);
+        applySwaps(node, swaps);
+        count += swaps.length;
+      }
+      state.swapped += count;
+      return count;
+    });
+  const live = createLive({
+    root: document.body,
+    scan,
+    href: options.href ?? (() => 'https://example.com/'),
+    onNavigate: () => {
+      state.navigations++;
+      state.plan = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' });
+      state.swapped = 0;
+    },
+    left: () => cap - state.swapped,
+    delay: 50,
+  });
+  return { state, live };
+}
+
+const shown = () => [...document.querySelectorAll(`.${SWAP_CLASS}`)].map((el) => el.textContent);
+const later = async () => {
+  await Promise.resolve(); // let the observer deliver
+  await vi.advanceTimersByTimeAsync(60);
+};
+let live: Live | undefined;
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  document.body.innerHTML = '';
+});
+afterEach(() => {
+  live?.stop();
+  vi.useRealTimers();
+});
+
+describe('a page that changes', () => {
+  it('swaps text a page sets in place', async () => {
+    document.body.innerHTML = '<h1 id="t">Loading</h1>';
+    ({ live } = wire());
+    live.start();
+    document.getElementById('t')!.textContent = 'The house was quiet';
+    await later();
+    expect(shown()).toEqual(['casa']);
+  });
+
+  it('swaps text added as a bare text node, and text rewritten inside an existing node', async () => {
+    document.body.innerHTML = '<p id="p">Hello</p>';
+    ({ live } = wire());
+    live.start();
+    document.getElementById('p')!.append(' and the dog');
+    await later();
+    expect(shown()).toEqual(['perro']);
+
+    (document.getElementById('p')!.firstChild as Text).data = 'We talk about one thing and then another thing for quite a while before the father came home';
+    await later();
+    expect(shown()).toContain('padre');
+  });
+
+  it('swaps text inside new elements', async () => {
+    ({ live } = wire());
+    live.start();
+    document.body.insertAdjacentHTML('beforeend', '<article><p>The <b>house</b> and the car.</p></article>');
+    await later();
+    expect(shown()).toEqual(['casa']); // "car" is one word later and inside the spacing gap
+  });
+
+  it('handles a burst of additions in one pass', async () => {
+    const scan = vi.fn((_node: Node) => 0);
+    ({ live } = wire({ scan }));
+    live.start();
+    for (let i = 0; i < 200; i++) document.body.append(Object.assign(document.createElement('p'), { textContent: 'the house' }));
+    await later();
+    expect(scan.mock.calls.length).toBeLessThanOrEqual(200); // one call per added node at most
+    const nodes = new Set(scan.mock.calls.map(([node]) => node));
+    expect(nodes.size).toBe(scan.mock.calls.length);
+  });
+
+  it('scans a changed node once when its parent changed too', async () => {
+    const scan = vi.fn((_node: Node) => 0);
+    document.body.innerHTML = '<div id="d"></div>';
+    ({ live } = wire({ scan }));
+    live.start();
+    const div = document.getElementById('d')!;
+    const p = document.createElement('p');
+    div.append(p);
+    p.textContent = 'text';
+    await later();
+    expect(scan).toHaveBeenCalledTimes(1);
+    expect(scan.mock.calls[0]![0]).toBe(p);
+  });
+
+  it('ignores its own swaps instead of looping on them', async () => {
+    const scan = vi.fn((root: Node) => {
+      let count = 0;
+      for (const node of readableTextNodes(root)) {
+        const swaps = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' })(node.data);
+        applySwaps(node, swaps);
+        count += swaps.length;
+      }
+      return count;
+    });
+    ({ live } = wire({ scan }));
+    live.start();
+    document.body.innerHTML = '<p>The house</p>';
+    await later();
+    await later();
+    await later();
+    expect(shown()).toEqual(['casa']);
+    expect(scan).toHaveBeenCalledTimes(1); // the swap itself did not wake the watcher again
+  });
+
+  it('skips nodes the page already removed', async () => {
+    const scan = vi.fn((_node: Node) => 0);
+    ({ live } = wire({ scan }));
+    live.start();
+    const p = document.createElement('p');
+    document.body.append(p);
+    await Promise.resolve();
+    p.remove();
+    await vi.advanceTimersByTimeAsync(60);
+    expect(scan).not.toHaveBeenCalled();
+  });
+});
+
+describe('page budget', () => {
+  it('stops scanning once the page has had its swaps', async () => {
+    const scan = vi.fn((_node: Node) => 0);
+    const { live: l } = wire({ cap: 0, scan });
+    live = l;
+    live.start();
+    document.body.append(Object.assign(document.createElement('p'), { textContent: 'the house' }));
+    await later();
+    expect(scan).not.toHaveBeenCalled();
+  });
+
+  it('gives a single-page app a new budget when its address changes', async () => {
+    let href = 'https://example.com/a';
+    const { state, live: l } = wire({ cap: 1, href: () => href });
+    live = l;
+    live.start();
+    document.body.innerHTML = '<p>The house</p>';
+    await later();
+    expect(shown()).toEqual(['casa']);
+
+    document.body.innerHTML = '<p>The father</p>'; // same address: the budget is spent
+    await later();
+    expect(shown()).toEqual([]);
+
+    href = 'https://example.com/b';
+    document.body.innerHTML = '<p>The father</p>';
+    await later();
+    expect(state.navigations).toBe(1);
+    expect(shown()).toEqual(['padre']);
+  });
+});
+
+describe('errors', () => {
+  it('never lets a failing scan reach the page, and stops after repeated failures', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const scan = vi.fn(() => {
+      throw new Error('boom');
+    });
+    ({ live } = wire({ scan }));
+    live.start();
+    for (let i = 0; i < 5; i++) {
+      document.body.append(Object.assign(document.createElement('p'), { textContent: `text ${i}` }));
+      await later();
+    }
+    expect(scan).toHaveBeenCalledTimes(3);
+    expect(warn).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
+  });
+
+  it('keeps going after a single failure', async () => {
+    let fail = true;
+    const { live: l } = wire({
+      scan: () => {
+        if (fail) throw new Error('once');
+        return 0;
+      },
+    });
+    live = l;
+    const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    live.start();
+    document.body.append(document.createElement('p'));
+    await later();
+    fail = false;
+    document.body.append(document.createElement('div'));
+    await later();
+    expect(spy).not.toHaveBeenCalled();
+    spy.mockRestore();
+  });
+});

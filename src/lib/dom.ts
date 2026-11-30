@@ -20,14 +20,13 @@ function isSkipped(el: Element | null): boolean {
   return false;
 }
 
-/** Text nodes under `root` a reader would see as prose, in document order. */
+/** Text nodes at or under `root` a reader would see as prose, in document order. */
 export function readableTextNodes(root: Node): Text[] {
+  const readable = (node: Node) => !!node.nodeValue?.trim() && !isSkipped(node.parentElement);
+  if (root.nodeType === Node.TEXT_NODE) return readable(root) ? [root as Text] : [];
   const doc = root.ownerDocument ?? (root as Document);
   const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-    acceptNode: (node) =>
-      node.nodeValue?.trim() && !isSkipped(node.parentElement)
-        ? NodeFilter.FILTER_ACCEPT
-        : NodeFilter.FILTER_REJECT,
+    acceptNode: (node) => (readable(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
   });
   const nodes: Text[] = [];
   while (walker.nextNode()) nodes.push(walker.currentNode as Text);
