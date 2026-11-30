@@ -6,7 +6,7 @@ export type Progress = Readonly<Record<string, WordState>>;
 export type Density = 'low' | 'medium' | 'high';
 
 /** Words that pass between two swaps, and the most swaps on one page. */
-const DENSITY: Record<Density, { gap: number; max: number }> = {
+export const DENSITY: Record<Density, { gap: number; max: number }> = {
   low: { gap: 40, max: 15 },
   medium: { gap: 20, max: 30 },
   high: { gap: 10, max: 60 },

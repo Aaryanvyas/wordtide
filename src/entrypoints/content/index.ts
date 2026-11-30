@@ -2,10 +2,11 @@ import './style.css';
 import { browser } from 'wxt/browser';
 import { defineContentScript } from 'wxt/utils/define-content-script';
 import { SWAP_CLASS, applySwaps, readableTextNodes, restore } from '@/lib/dom';
+import { createLive } from '@/lib/live';
 import { PACKS } from '@/lib/pack';
 import { isSiteDisabled } from '@/lib/sites';
 import { getProgress, getSettings, markWord } from '@/lib/store';
-import { createPlanner, type Swap, type WordState } from '@/lib/swap';
+import { DENSITY, createPlanner, type Swap, type WordState } from '@/lib/swap';
 import { createCard } from './card';
 
 export default defineContentScript({
@@ -13,32 +14,56 @@ export default defineContentScript({
   runAt: 'document_idle',
   async main() {
     let plan: ((text: string) => Swap[]) | null = null;
-    const observer = new MutationObserver((records) => {
-      for (const record of records) for (const node of record.addedNodes) swapIn(node);
-    });
+    let makePlan: (() => (text: string) => Swap[]) | null = null;
+    let pageCap = 0;
+    let swapped = 0;
 
-    function swapIn(root: Node) {
-      if (!plan) return;
-      for (const node of readableTextNodes(root)) applySwaps(node, plan(node.data));
-      observer.takeRecords(); // our own edits are not new page content
+    function swapIn(root: Node): number {
+      if (!plan) return 0;
+      let count = 0;
+      for (const node of readableTextNodes(root)) {
+        const swaps = plan(node.data);
+        applySwaps(node, swaps);
+        count += swaps.length;
+      }
+      swapped += count;
+      return count;
     }
 
+    const live = createLive({
+      root: document.documentElement,
+      scan: swapIn,
+      href: () => location.href,
+      // A single-page app replaced its content: give the new view its own share of swaps.
+      onNavigate: () => {
+        if (makePlan) plan = makePlan();
+        swapped = 0;
+      },
+      left: () => (plan ? pageCap - swapped : 0),
+    });
+
     async function render() {
-      observer.disconnect();
-      restore(document.body);
-      plan = null;
+      live.stop();
+      restore(document.documentElement);
+      plan = makePlan = null;
       const settings = await getSettings();
       if (!settings.enabled || isSiteDisabled(settings.disabledSites, location.hostname)) return;
       const progress = await getProgress(settings.pack);
-      plan = createPlanner(PACKS[settings.pack], { ...settings, progress });
-      swapIn(document.body);
-      observer.observe(document.body, { childList: true, subtree: true });
+      makePlan = () => createPlanner(PACKS[settings.pack], { ...settings, progress });
+      plan = makePlan();
+      pageCap = DENSITY[settings.density].max;
+      swapped = 0;
+      swapIn(document.body ?? document.documentElement);
+      live.start();
     }
 
     const card = createCard(async (el, state: WordState) => {
       const source = el.dataset.source!;
-      if (state === 'known') restore(document.body, source);
-      else for (const same of document.querySelectorAll<HTMLElement>(`.${SWAP_CLASS}[data-source="${source}"]`)) same.dataset.state = 'learning';
+      if (state === 'known') {
+        live.stop();
+        restore(document.documentElement, source);
+        live.start();
+      } else for (const same of document.querySelectorAll<HTMLElement>(`.${SWAP_CLASS}[data-source="${source}"]`)) same.dataset.state = 'learning';
       await markWord(source, state);
     });
 

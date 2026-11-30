@@ -53,4 +53,11 @@ describe('swapping a page', () => {
     expect(document.body.innerHTML).toBe(html);
     expect(document.querySelector('p')!.childNodes).toHaveLength(1);
   });
+
+  it('finds a text node given on its own, but not one in code', () => {
+    document.body.innerHTML = '<p>The house</p><code>the house</code>';
+    const [prose, code] = [document.querySelector('p')!.firstChild!, document.querySelector('code')!.firstChild!];
+    expect(readableTextNodes(prose)).toEqual([prose]);
+    expect(readableTextNodes(code)).toEqual([]);
+  });
 });
