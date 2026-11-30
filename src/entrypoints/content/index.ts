@@ -56,7 +56,8 @@ export default defineContentScript({
       const progress = await getProgress(settings.pack);
       if (mine !== latest) return;
       shown = progress;
-      makePlan = () => createPlanner(PACKS[settings.pack], { ...settings, progress });
+      // Read `shown` at call time so a planner rebuilt on navigation keeps marks made on this page.
+      makePlan = () => createPlanner(PACKS[settings.pack], { ...settings, progress: shown });
       plan = makePlan();
       pageCap = DENSITY[settings.density].max;
       swapped = 0;
