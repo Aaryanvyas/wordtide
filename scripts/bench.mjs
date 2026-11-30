@@ -1,5 +1,6 @@
 // Measures what wordtide costs a page, with the built extension loaded in headless Chromium.
 // Run after `npm run build`: node scripts/bench.mjs [--json]
+// BENCH_MAX_BLOCK_MS (default 250) is the longest block of the main thread that still passes.
 //
 // Three pages: a very long static one, a page that keeps adding text, and a single-page app that
 // swaps its content on navigation. For each it reports how long the main thread was blocked
@@ -11,6 +12,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 const asJson = process.argv.includes('--json');
+const maxBlock = Number(process.env.BENCH_MAX_BLOCK_MS ?? 250);
 const extension = resolve('output/chrome-mv3');
 const article = readFileSync('scripts/fixtures/article.html', 'utf8');
 const paragraphs = [...article.matchAll(/<p>([^<]*(?:<(?!\/p>)[^<]*)*)<\/p>/g)].map((m) => m[1]).filter((p) => !p.includes('<code>') && p.length > 100);
@@ -149,5 +151,5 @@ const spa = results['app navigating 10 times'];
 if (spa.swapsOnTenthView === 0) { console.error('FAIL a single-page app stopped getting swaps after a few navigations'); process.exitCode = 1; }
 if (results['text rewritten in place'].swapsInRewrittenText === 0) { console.error('FAIL text rewritten in place was never swapped'); process.exitCode = 1; }
 for (const [name, r] of Object.entries(results)) {
-  if (r.longestMs > 250) { console.error(`FAIL ${name}: the main thread was blocked for ${r.longestMs} ms at once`); process.exitCode = 1; }
+  if (r.longestMs > maxBlock) { console.error(`FAIL ${name}: the main thread was blocked for ${r.longestMs} ms at once (limit ${maxBlock} ms)`); process.exitCode = 1; }
 }

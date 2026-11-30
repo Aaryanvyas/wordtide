@@ -17,6 +17,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- A GitHub Actions job loads the built extension in headless Chromium and runs the browser check and the benchmark on every push and on pull requests from forks.
 - Turning off a site now also turns it off on its subdomains.
 - Single-page apps keep getting swaps as you move between views. Before, a page's swaps were used up after a few views and never came back.
 - Text a page changes in place, such as a headline or a counter, is now swapped. Changes are gathered and handled together, so a page that updates constantly costs one pass.

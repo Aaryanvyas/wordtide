@@ -36,7 +36,9 @@ npm run build
 npx web-ext lint -s output/firefox-mv3   # what CI runs against the Firefox build
 ```
 
-Optional, and slower: `npx playwright install chromium` once, then `npm run verify`. It builds, loads the extension in headless Chromium, swaps a sample article, opens the card, marks a word and saves screenshots to `screenshots/`.
+Optional, and slower: `npx playwright install chromium` once, then `npm run verify`. `npm run bench` measures long and changing pages and fails on two known dynamic-page bugs. It builds, loads the extension in headless Chromium, swaps a sample article, opens the card, marks a word and saves screenshots to `screenshots/`.
+
+The `e2e` GitHub Actions job runs both on every push to a branch, and on pull requests from forks, with the built extension in headless Chromium. Its screenshots and benchmark output are attached to the run as the `e2e-output` artifact.
 
 ### Where to start
 
