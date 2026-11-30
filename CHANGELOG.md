@@ -14,6 +14,9 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Single-page apps keep getting swaps as you move between views. Before, a page's swaps were used up after a few views and never came back.
+- Text a page changes in place, such as a headline or a counter, is now swapped. Changes are gathered and handled together, so a page that updates constantly costs one pass.
+- An error while swapping can no longer reach the page. After repeated errors wordtide stops on that page.
 - The English to Spanish word list now leaves out words whose meaning depends on the sentence ("staff", "feel", "nut"), picks the most common Spanish word, and drops names and adult terms.
 
 ## [0.1.0] - 2026-11-28
