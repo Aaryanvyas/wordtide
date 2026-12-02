@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-reviewed corrections applied by build_pack_fr.py. A fix must be a translation WikDict already lists for the word. Drop names, adult terms, slang with no neutral equivalent, and words with two common senses. The swap is the bare French word: no article and no gender agreement. Reviewed against levels 1 to 3 and against clear false friends in later levels.",
+  "_comment": "Hand-reviewed corrections applied by build_pack_fr.py. A fix must be a translation WikDict already lists for the word. Drop names, adult terms, slang with no neutral equivalent, and words with two common senses. The swap is the bare French word: no article and no gender agreement. Levels 1 to 3 have NOT yet been reviewed by a native French reader; the entries were prepared by an automated agent. Reviewer name and changes must be recorded in the PR before this list is considered reviewed.",
   "drop": [
     "assumed",
     "august",
