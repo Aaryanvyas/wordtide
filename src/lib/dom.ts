@@ -12,6 +12,14 @@ const SKIP_TAGS = new Set([
 const CARD_TAG = 'WORDTIDE-CARD';
 
 /**
+ * Uppercase tag name. SVG and MathML elements, and elements in XHTML documents, report
+ * their names in their own case, so every comparison goes through this.
+ */
+export function tag(el: Element): string {
+  return el.tagName.toUpperCase();
+}
+
+/**
  * `instanceof` is false for a node from another frame, so every check below uses
  * `nodeType` and `tagName`, which still work there.
  */
@@ -24,7 +32,7 @@ export function isShadowRootNode(node: Node | null): node is ShadowRoot {
 }
 
 function isIframeElement(node: Node): node is HTMLIFrameElement {
-  return isElementNode(node) && node.tagName === 'IFRAME';
+  return isElementNode(node) && tag(node) === 'IFRAME';
 }
 
 function isQueryRoot(node: Node): node is Element | Document | DocumentFragment {
@@ -42,7 +50,7 @@ function elementParent(node: Node): Element | null {
 
 function isSkipped(start: Element | null): boolean {
   for (let node = start; node; node = elementParent(node)) {
-    if (node.tagName === CARD_TAG || SKIP_TAGS.has(node.tagName)) return true;
+    if (tag(node) === CARD_TAG || SKIP_TAGS.has(tag(node))) return true;
     if (node.classList.contains(SWAP_CLASS)) return true;
     if ('isContentEditable' in node && node.isContentEditable) return true;
     const editable = node.getAttribute('contenteditable');
@@ -79,11 +87,11 @@ export function frameDocument(frame: HTMLIFrameElement): Document | null {
 
 function embedsContent(root: Node): boolean {
   if (isIframeElement(root)) return true;
-  if (isElementNode(root) && root.tagName !== CARD_TAG && root.shadowRoot) return true;
+  if (isElementNode(root) && tag(root) !== CARD_TAG && root.shadowRoot) return true;
   if (!isQueryRoot(root)) return false;
   if (root.querySelector('iframe')) return true;
   for (const el of root.querySelectorAll('*')) {
-    if (el.tagName === CARD_TAG) continue;
+    if (tag(el) === CARD_TAG) continue;
     if (el.shadowRoot) return true;
   }
   return false;
@@ -110,7 +118,7 @@ function collectDeep(root: Node, nodes: Text[], seenDocs: Set<Document>): void {
     if (isReadable(root)) nodes.push(root as Text);
     return;
   }
-  if (isElementNode(root) && root.tagName === CARD_TAG) return;
+  if (isElementNode(root) && tag(root) === CARD_TAG) return;
   if (isIframeElement(root)) {
     collectFrame(root, nodes, seenDocs);
     return;
@@ -121,8 +129,8 @@ function collectDeep(root: Node, nodes: Text[], seenDocs: Set<Document>): void {
     acceptNode(node) {
       if (node.nodeType === Node.TEXT_NODE) return isReadable(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       const el = node as Element;
-      if (el.tagName === CARD_TAG) return NodeFilter.FILTER_REJECT;
-      if (el.shadowRoot || el.tagName === 'IFRAME') return NodeFilter.FILTER_ACCEPT;
+      if (tag(el) === CARD_TAG) return NodeFilter.FILTER_REJECT;
+      if (el.shadowRoot || tag(el) === 'IFRAME') return NodeFilter.FILTER_ACCEPT;
       return NodeFilter.FILTER_SKIP;
     },
   });
@@ -131,14 +139,14 @@ function collectDeep(root: Node, nodes: Text[], seenDocs: Set<Document>): void {
     else {
       const el = current as Element;
       if (el.shadowRoot) collectDeep(el.shadowRoot, nodes, seenDocs);
-      if (el.tagName === 'IFRAME') collectFrame(el as HTMLIFrameElement, nodes, seenDocs);
+      if (tag(el) === 'IFRAME') collectFrame(el as HTMLIFrameElement, nodes, seenDocs);
     }
   }
 }
 
 /** Text nodes at or under `root` a reader would see as prose, in document order. */
 export function readableTextNodes(root: Node): Text[] {
-  if (isElementNode(root) && root.tagName === CARD_TAG) return [];
+  if (isElementNode(root) && tag(root) === CARD_TAG) return [];
   if (root.nodeType === Node.TEXT_NODE) return isReadable(root) ? [root as Text] : [];
   const nodes: Text[] = [];
   // Pages with neither are the common case, including the long-page benchmark.
@@ -196,10 +204,10 @@ export function visitEmbedded(root: Node, visit: (node: Document | ShadowRoot) =
   };
   const walk = (node: Node) => {
     if (isIframeElement(node)) enterFrame(node);
-    if (isElementNode(node) && node.tagName !== CARD_TAG && node.shadowRoot) enterShadow(node.shadowRoot);
+    if (isElementNode(node) && tag(node) !== CARD_TAG && node.shadowRoot) enterShadow(node.shadowRoot);
     if (!isQueryRoot(node)) return;
     for (const el of node.querySelectorAll('*')) {
-      if (el.tagName === CARD_TAG) continue;
+      if (tag(el) === CARD_TAG) continue;
       if (el.shadowRoot) enterShadow(el.shadowRoot);
       if (isIframeElement(el)) enterFrame(el);
     }

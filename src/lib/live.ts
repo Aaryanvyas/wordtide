@@ -1,4 +1,4 @@
-import { frameDocument, isElementNode, isShadowRootNode } from './dom';
+import { frameDocument, isElementNode, isShadowRootNode, tag } from './dom';
 
 /**
  * Keeps a page swapped while it changes: text added later, text changed in place, and single-page
@@ -119,15 +119,15 @@ export function createLive(options: LiveOptions): Live {
 
   function watchEmbedded(node: Node) {
     if (isElementNode(node)) {
-      if (node.tagName !== 'WORDTIDE-CARD' && node.shadowRoot) watchShadow(node.shadowRoot);
-      if (node.tagName === 'IFRAME') watchFrame(node as HTMLIFrameElement);
+      if (tag(node) !== 'WORDTIDE-CARD' && node.shadowRoot) watchShadow(node.shadowRoot);
+      if (tag(node) === 'IFRAME') watchFrame(node as HTMLIFrameElement);
     }
     const type = node.nodeType;
     if (type !== Node.ELEMENT_NODE && type !== Node.DOCUMENT_NODE && type !== Node.DOCUMENT_FRAGMENT_NODE) return;
     for (const el of (node as ParentNode).querySelectorAll('*')) {
-      if (el.tagName === 'WORDTIDE-CARD') continue;
+      if (tag(el) === 'WORDTIDE-CARD') continue;
       if (el.shadowRoot) watchShadow(el.shadowRoot);
-      if (el.tagName === 'IFRAME') watchFrame(el as HTMLIFrameElement);
+      if (tag(el) === 'IFRAME') watchFrame(el as HTMLIFrameElement);
     }
   }
 
