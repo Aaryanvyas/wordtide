@@ -79,14 +79,16 @@ async function remoteUpdatedAt(): Promise<number> {
 /** Writes the settings to sync storage. The local copy is already saved. Returns false when the copy does not fit or the browser refuses it. */
 export async function copySettingsToSync(settings: SyncableSettings, now = Date.now()): Promise<boolean> {
   const updatedAt = nextTimestamp(now, Math.max(await localUpdatedAt(), await remoteUpdatedAt()));
-  await browser.storage.local.set({ [UPDATED_AT]: updatedAt });
   const payload: SyncPayload = { updatedAt, settings };
+  // Check the size and write to sync first. The local stamp only advances once the copy is actually published,
+  // so a save that does not fit never makes this browser look newer than what other browsers have.
   if (!withinSyncQuota(SYNC_SETTINGS_KEY, payload, syncLimits())) return false;
   try {
     await browser.storage.sync.set({ [SYNC_SETTINGS_KEY]: payload });
   } catch {
     return false;
   }
+  await browser.storage.local.set({ [UPDATED_AT]: updatedAt });
   return true;
 }
 
@@ -206,5 +208,8 @@ export function setSettings(patch: Partial<Settings>): Promise<Settings> {
 
 /** For a change that depends on what is saved now, such as adding one site to the list. `change` sees the latest settings. */
 export function updateSettings(change: (current: Settings) => Partial<Settings>): Promise<Settings> {
+  return inOrder(async () => writeSettings(change(await getSettings())));
+}
+l<Settings>): Promise<Settings> {
   return inOrder(async () => writeSettings(change(await getSettings())));
 }
