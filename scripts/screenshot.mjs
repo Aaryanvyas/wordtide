@@ -104,7 +104,6 @@ if (cardTargetOff !== await withReading.getAttribute('data-target') || cardReadi
   fail(`card showed "${cardTargetOff}" / "${cardReadingOff}" before furigana`);
 }
 await page.screenshot({ path: join(outDir, 'word-card-japanese.png') });
-
 // Furigana: the open page grows ruby text when the popup switch goes on, and loses it when it goes off.
 await ext.check('#furigana');
 await page.waitForFunction(() => document.querySelector('.wordtide-word ruby rt'), null, { timeout: 5000 }).catch(() => fail('turning furigana on did not re-render'));
@@ -130,6 +129,21 @@ await ext.screenshot({ path: join(outDir, 'popup-furigana.png') });
 await ext.uncheck('#furigana');
 await page.waitForFunction(() => !document.querySelector('.wordtide-word ruby'), null, { timeout: 5000 }).catch(() => fail('turning furigana off left the readings on the page'));
 
+// German: nouns keep their capital. There is no kana reading and no Spanish variety.
+await ext.selectOption('#pack', 'en-de');
+await page.waitForFunction(() => document.querySelector('.wordtide-word')?.lang === 'de', null, { timeout: 5000 }).catch(() => fail('page did not switch to German'));
+const de = await page.$$eval('.wordtide-word', (els) => els.map((el) => `${el.dataset.original}→${el.textContent}`));
+console.log(`german swapped ${de.length}: ${de.join(', ')}`);
+if (de.length < 3) fail('expected at least 3 German swaps');
+const bareNoun = de.some((line) => /→[A-ZÄÖÜ][a-zäöüß]+$/.test(line));
+if (!bareNoun) fail('expected a capitalised German noun');
+await ext.locator('#furigana-row').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('furigana switch still shown for German'));
+await ext.locator('#variantRow').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('Spanish variety still shown for German'));
+await page.getByText('Sample article for testing wordtide').click();
+await page.locator('wordtide-card .card').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('a card from the previous language stayed open'));
+await ext.setViewportSize({ width: 300, height: 400 });
+await ext.screenshot({ path: join(outDir, 'popup-german.png') });
+await page.screenshot({ path: join(outDir, 'article-german.png') });
 await ext.selectOption('#pack', 'en-es');
 await page.waitForFunction(() => document.querySelector('.wordtide-word')?.lang === 'es', null, { timeout: 5000 }).catch(() => fail('page did not switch back to Spanish'));
 await ext.locator('#furigana-row').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('furigana switch still shown for Spanish'));
@@ -282,6 +296,14 @@ else {
   const jaDemo = await demoWords();
   console.log(`welcome demo: ${level1.join(', ')} | level 3 Japanese: ${jaDemo.join(', ')}`);
   if (level1.length < 3 || jaDemo.length < 3) fail('welcome demo has too few swaps');
+  await welcome.selectOption('#pack', 'en-de');
+  await welcome.waitForFunction(() => document.querySelector('#demo .wordtide-word')?.lang === 'de');
+  const deDemo = await demoWords();
+  console.log(`welcome demo German: ${deDemo.join(', ')}`);
+  if (deDemo.length < 3) fail('welcome demo has too few German swaps');
+  await welcome.screenshot({ path: join(outDir, 'welcome-german.png') });
+  await welcome.selectOption('#pack', 'en-ja');
+  await welcome.waitForFunction(() => document.querySelector('#demo .wordtide-word')?.lang === 'ja');
   await welcome.locator('#demo .wordtide-word').first().click();
   if (!(await welcome.locator('wordtide-card .card').isVisible())) fail('card did not open on the welcome page');
   await welcome.screenshot({ path: join(outDir, 'welcome-japanese.png') });

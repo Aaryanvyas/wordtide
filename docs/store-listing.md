@@ -1,6 +1,6 @@
 # Store listing and privacy
 
-Copy for the Chrome Web Store and Firefox Add-ons. It describes this version only: English to Spanish and English to Japanese, with settings and word marks kept in the browser.
+Copy for the Chrome Web Store and Firefox Add-ons. It describes this version only: English to Spanish, English to Japanese, and English to German, with settings and word marks kept in the browser.
 
 Check it against `wxt.config.ts` and `src/lib/store.ts`. File names below are for claims that are easy to miss.
 
@@ -11,17 +11,17 @@ The name on both stores is **wordtide** (8 characters). Chrome's manifest name l
 Use this for the Chrome Web Store summary (132 characters, plain text) and the Firefox Add-ons summary (250 characters).
 
 ```text
-Swap a few English words on pages you read into Spanish or Japanese. No account, and your data stays on your device.
+Swap a few English words on pages you read into Spanish, Japanese, or German. No account, and your data stays on your device.
 ```
 
-116 characters. The extensions page shows a shorter line from `wxt.config.ts`: "Swap a few words on the pages you read into the language you're learning."
+125 characters. The extensions page shows a shorter line from `wxt.config.ts`: "Swap a few words on the pages you read into the language you're learning."
 
 ## Long description
 
 Use this for the Chrome Web Store detailed description (the dashboard accepts 16,000 characters, as plain text) and the Firefox description (the public docs treat it as unlimited; the addons-server field is 15,000). Copy the text inside the block.
 
 ```text
-You read an English page as usual. wordtide swaps a few words into Spanish or Japanese. The words it does not swap stay in English. Hover a swapped word to see the English. Click it to see the word and the English, and, for Japanese, the kana reading. Mark it "I know it" and that word stops swapping on every site. Mark it "Still learning" and it keeps showing.
+You read an English page as usual. wordtide swaps a few words into Spanish, Japanese, or German. The words it does not swap stay in English. Hover a swapped word to see the English. Click it to see the word and the English, and, for Japanese, the kana reading. A German noun is the bare word with its capital, such as Haus, without der, die, or das. Mark it "I know it" and that word stops swapping on every site. Mark it "Still learning" and it keeps showing.
 
 From the toolbar icon you pick the language. For Spanish you can choose Spain or Latin America: a few everyday words change, and your marks stay on the English word. You turn wordtide on or off, turn it off on this site, set your level, and choose how many words to swap. For Japanese you can turn furigana on. Each language keeps its own level and its own marks. The settings page lists the sites you turned off and the words you marked. You can export or import that as a file, or forget the words in one language.
 
@@ -29,12 +29,12 @@ Your level moves up when at least 10 of the words you marked at that level are k
 
 Words at your level can swap, and so can words you marked as still learning. "A few", "Some", and "Lots" leave about 40, 20, and 10 words between swaps, and stop at 15, 30, and 60 swaps on a page. Code, form fields, editors, and buttons are skipped.
 
-English to Spanish and English to Japanese only. One meaning per word, so a swap can be off for the sentence. Only the exact word swaps: "house" does, "houses" does not. Japanese is nouns and adjectives. The six levels are frequency bands. They are not CEFR or JLPT levels. Words that are not in the list stay as they are.
+English to Spanish, English to Japanese, and English to German. One meaning per word, so a swap can be off for the sentence. Only the exact word swaps: "house" does, "houses" does not. Japanese and German are nouns and adjectives. German compounds stay one word, and verbs, including separable verbs, are left out. The six levels are frequency bands. They are not CEFR or JLPT levels. Words that are not in the list stay as they are.
 
 No wordtide account and no analytics. The extension makes no network requests of its own. Settings and word marks stay on your device. You can turn on sync so language, level, words per page, the on/off switch, turned-off sites, the Spanish variety and furigana follow you through your own browser account. Sync is off until you turn it on, and word marks are not copied. The word lists ship inside the extension. The code is MIT. The lists are CC BY-SA 4.0, from FrequencyWords, WikDict, and JMdict. Attribution: https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE
 ```
 
-2,240 characters, under both limits.
+2,449 characters, under both limits.
 
 ## Permissions
 
@@ -50,9 +50,9 @@ wordtide has no server and no analytics. The extension makes no network requests
 
 What is stored in `browser.storage.local` (`src/lib/store.ts` and `src/lib/settings-sync.ts`):
 
-- `settings`: on or off, the sites you turned off (host names), how many words to swap (`low`, `medium`, or `high`), the language (`en-es` or `en-ja`), the Spanish variety when you set one (`es` for Spain or `latam` for Latin America; left unset keeps the list's own words), furigana on or off, and the level for each language. A level saved by version 0.1.0 is still read for Spanish.
+- `settings`: on or off, the sites you turned off (host names), how many words to swap (`low`, `medium`, or `high`), the language (`en-es`, `en-ja`, or `en-de`), the Spanish variety when you set one (`es` for Spain or `latam` for Latin America; left unset keeps the list's own words), furigana on or off, and the level for each language. A level saved by version 0.1.0 is still read for Spanish.
 - `syncEnabled`: whether this browser copies settings. Off until you turn it on.
-- `progress:en-es` and `progress:en-ja`: the English word, and `known` or `learning`. These stay in `storage.local`. They are not copied.
+- `progress:en-es`, `progress:en-ja`, and `progress:en-de`: the English word, and `known` or `learning`. These stay in `storage.local`. They are not copied.
 
 Sync is off on each browser until you turn it on. While it is off, nothing is written to `browser.storage.sync`. Turning it on copies the current settings through your own browser account (Chrome sync or Firefox sync): the fields in `settings` above, not your word marks. A later save of that whole settings object wins. Turning sync off stops further writes and leaves the copy already there. See `src/lib/sync.ts` and `src/lib/settings-sync.ts`.
 
@@ -68,10 +68,11 @@ The Firefox manifest declares `data_collection_permissions: { required: ['none']
 
 ## Word list licenses
 
-The code is MIT ([LICENSE](../LICENSE)). The word lists in `src/packs/en-es.json` and `src/packs/en-ja.json` are not. They are CC BY-SA 4.0. Sources, owners, and what was changed are in [NOTICE](../NOTICE).
+The code is MIT ([LICENSE](../LICENSE)). The word lists in `src/packs/en-es.json`, `src/packs/en-ja.json`, and `src/packs/en-de.json` are not. They are CC BY-SA 4.0. Sources, owners, and what was changed are in [NOTICE](../NOTICE).
 
 - English to Spanish is built by `scripts/build_pack.py` from FrequencyWords (Hermit Dave, OpenSubtitles 2018) and WikDict (Wiktionary via DBnary).
 - English to Japanese is built by `scripts/build_pack_ja.py` from JMdict, copyright the Electronic Dictionary Research and Development Group.
+- English to German is built by `scripts/build_pack_de.py` from FrequencyWords and WikDict en-de / de-en. Nouns are stored bare and capitalised.
 
 The popup links to `NOTICE`. A modified word list has to stay under CC BY-SA 4.0.
 
@@ -97,3 +98,6 @@ The script also writes these. They are for checking the build, not for the five 
 - [ ] `screenshots/options-imported.png` — settings after a backup was imported.
 - [ ] `screenshots/welcome.png` — the welcome page and its demo.
 - [ ] `screenshots/welcome-japanese.png` — the welcome demo in Japanese, with the card open.
+- [ ] `screenshots/article-german.png` — the sample article in German.
+- [ ] `screenshots/popup-german.png` — the popup after switching to German.
+- [ ] `screenshots/welcome-german.png` — the welcome demo in German.

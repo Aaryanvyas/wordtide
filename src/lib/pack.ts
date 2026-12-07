@@ -1,3 +1,4 @@
+import enDe from '../packs/en-de.json';
 import enEs from '../packs/en-es.json';
 import enJa from '../packs/en-ja.json';
 import { type Level, type PackId, type SpanishVariant } from './pack-ids';
@@ -41,4 +42,5 @@ export function hasReadings(language: LanguagePack): boolean {
 export const PACKS = {
   'en-es': pack('en-es', 'English → Spanish', 'es', ENGLISH_WORD, enEs as Entry[]),
   'en-ja': pack('en-ja', 'English → Japanese', 'ja', ENGLISH_WORD, enJa as Entry[]),
+  'en-de': pack('en-de', 'English → German', 'de', ENGLISH_WORD, enDe as Entry[]),
 } satisfies Record<PackId, LanguagePack>;
