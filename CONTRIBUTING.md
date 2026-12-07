@@ -51,7 +51,7 @@ Look for [good first issues](https://github.com/Jatinprajapati7869/wordtide/labe
 | `npm run typecheck` | Strict TypeScript check |
 | `npm run build` | Builds `output/chrome-mv3`, `output/firefox-mv3` and both zips |
 | `npm run verify` | Builds, loads the extension in headless Chromium and checks a sample article. Saves screenshots to `screenshots/` |
-| `npm run build:pack` / `npm run build:pack:ja` / `npm run build:pack:de` | Rebuild the Spanish, Japanese or German word list |
+| `npm run build:pack` / `npm run build:pack:fr` / `npm run build:pack:ja` / `npm run build:pack:de` | Rebuild the Spanish, French, Japanese or German word list |
 | `npm run build:icons` | Renders `assets/icon.svg` to `public/icons/` |
 
 ## Rebuilding a word list
@@ -64,6 +64,9 @@ curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/cont
 curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/es/es_50k.txt
 curl -LO https://download.wikdict.com/dictionaries/sqlite/2/en-es.sqlite3
 curl -LO https://download.wikdict.com/dictionaries/sqlite/2/es-en.sqlite3
+curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/fr/fr_50k.txt
+curl -LO https://download.wikdict.com/dictionaries/sqlite/2/en-fr.sqlite3
+curl -LO https://download.wikdict.com/dictionaries/sqlite/2/fr-en.sqlite3
 curl -LO https://www.edrdg.org/pub/Nihongo/JMdict_e.gz && gunzip JMdict_e.gz
 curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/de/de_50k.txt
 curl -LO https://download.wikdict.com/dictionaries/sqlite/2/en-de.sqlite3
@@ -71,11 +74,13 @@ curl -LO https://download.wikdict.com/dictionaries/sqlite/2/de-en.sqlite3
 cd ../wordtide
 
 npm run build:pack -- ../wordtide-data/en_50k.txt ../wordtide-data/en-es.sqlite3 ../wordtide-data/es-en.sqlite3 ../wordtide-data/es_50k.txt
+npm run build:pack:fr -- ../wordtide-data/en_50k.txt ../wordtide-data/en-fr.sqlite3 ../wordtide-data/fr-en.sqlite3 ../wordtide-data/fr_50k.txt
+
 npm run build:pack:ja -- ../wordtide-data/JMdict_e   # reads src/packs/en-es.json, so build Spanish first
 npm run build:pack:de -- ../wordtide-data/en_50k.txt ../wordtide-data/en-de.sqlite3 ../wordtide-data/de-en.sqlite3 ../wordtide-data/de_50k.txt
 ```
 
-The scripts print how many entries they wrote. The tests in `test/pack.test.ts`, `test/japanese.test.ts` and `test/german.test.ts` check the result. To fix one wrong word, add it to the matching overrides file. The script stops with an error if your fix is not a translation in the source data, and it does the same for a word in `scripts/en-es-variants.json`, so the lists never contain words nobody checked.
+The scripts print how many entries they wrote. The tests in `test/pack.test.ts`, `test/french.test.ts`, `test/japanese.test.ts` and `test/german.test.ts` check the result. To fix one wrong word, add it to the matching overrides file. The script stops with an error if your fix is not a translation in the source data, and it does the same for a word in `scripts/en-es-variants.json`, so the lists never contain words nobody checked.
 
 ## Layout
 
@@ -93,7 +98,7 @@ The scripts print how many entries they wrote. The tests in `test/pack.test.ts`,
 A pack is a word list plus a pattern that matches one word in the source language.
 
 1. Find openly licensed sources for word frequency and translations. Record them in `NOTICE` with their licenses. Do not invent data.
-2. Write a script in `scripts/` that generates `src/packs/<source>-<target>.json` as an array of `{ "source", "target", "level" }`. Levels are 1 to 6. Add `reading` when the target needs one, such as kana. `scripts/build_pack.py` (Spanish), `scripts/build_pack_ja.py` (Japanese) and `scripts/build_pack_de.py` (German) are the examples. Keep hand-made fixes in an `*-overrides.json` next to the script, and make the script fail if a fix is not in the source data.
+2. Write a script in `scripts/` that generates `src/packs/<source>-<target>.json` as an array of `{ "source", "target", "level" }`. Levels are 1 to 6. Add `reading` when the target needs one, such as kana. `scripts/build_pack.py` (Spanish), `scripts/build_pack_fr.py` (French), `scripts/build_pack_ja.py` (Japanese) and `scripts/build_pack_de.py` (German) are the examples. Keep hand-made fixes in an `*-overrides.json` next to the script, and make the script fail if a fix is not in the source data.
 3. Register the pack in `src/lib/pack.ts` with `pack(id, label, targetLang, wordPattern, entries)`, and add its id to `PACK_IDS` in `src/lib/pack-ids.ts` (sync recognises a language from that list). The pattern must use the `g` flag. It then shows up in the popup's language picker.
 4. Add tests next to the existing ones in `test/`. Cover behavior a user would see, such as which words swap and how levels move.
 5. Update the README's data and license section.

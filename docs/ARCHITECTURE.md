@@ -40,7 +40,7 @@ The content script (`src/entrypoints/content/index.ts`) wires these together. It
 | `src/entrypoints/options/` | The settings page: language, Spanish variety, level, density, sites where wordtide is off, your marked words (search them, click one to take the mark back), export, import, reset, and the sync switch. `words.ts` filters the two lists. | Yes |
 | `src/entrypoints/welcome/` | The page shown once after install, with a live demo built from the real planner and DOM code. `demo.ts` holds the demo text, which `test/welcome.test.ts` checks swaps at the starting levels of every pack. | Yes |
 | `src/entrypoints/popup/` | The toolbar popup: language, Spanish variety, on/off, off on this site, level, words per page, known and learning counts, and furigana when the pack has readings. | Yes |
-| `src/packs/*.json` | Generated word lists: `{ source, target, level, reading?, variants? }`. English to Spanish, Japanese and German. Do not edit by hand. | No |
+| `src/packs/*.json` | Generated word lists: `{ source, target, level, reading?, variants? }`. English to Spanish, French, Japanese and German. Do not edit by hand. | No |
 | `scripts/` | Python scripts that build the word lists, their reviewed `*-overrides.json` and `en-es-variants.json` files, and the Playwright check (`screenshot.mjs`). | No |
 | `wxt.config.ts` | Manifest for Chrome and Firefox (MV3). Permissions are only `storage` and `activeTab`. | No |
 
@@ -59,8 +59,11 @@ The files in `src/packs/` are generated. Their sources and the CC BY-SA 4.0 term
 | Pack | Script | Sources |
 | --- | --- | --- |
 | `en-es` | `scripts/build_pack.py` | FrequencyWords English and Spanish, WikDict en-es and es-en |
+| `en-fr` | `scripts/build_pack_fr.py` | FrequencyWords English and French, WikDict en-fr and fr-en |
 | `en-ja` | `scripts/build_pack_ja.py` | JMdict, using the English words of the Spanish list |
 | `en-de` | `scripts/build_pack_de.py` | FrequencyWords English and German, WikDict en-de and de-en |
+
+French swaps are the bare dictionary word, with no article and no gender agreement. Hand-reviewed fixes are in `scripts/en-fr-overrides.json`, and the script refuses a fix WikDict does not list.
 
 German nouns are stored bare and capitalised (`Haus`, not `das Haus`). Adjectives stay lowercase. A compound is one unhyphenated word (`Handschuh`); phrases and hyphenated forms are left out. Verbs, including separable verbs, are left out. Hand-reviewed fixes are in `scripts/en-de-overrides.json`, and the script refuses a fix WikDict does not list.
 
@@ -75,7 +78,7 @@ German nouns are stored bare and capitalised (`Haus`, not `das Haus`). Adjective
 | `test/sites.test.ts`, `test/backup.test.ts`, `test/store-data.test.ts` | Host names and subdomains, reading and refusing backup files, un-marking words, export then import |
 | `test/welcome.test.ts` | The welcome demo has swaps at the starting levels of every pack |
 | `test/options-words.test.ts` | Search on the settings page filters Known and Still learning, updates the counts, and still takes a mark back |
-| `test/pack.test.ts`, `test/japanese.test.ts`, `test/german.test.ts` | Properties of the bundled word lists |
+| `test/pack.test.ts`, `test/french.test.ts`, `test/japanese.test.ts`, `test/german.test.ts` | Properties of the bundled word lists |
 | `test/live.test.ts` | Text set in place, bare text nodes, bursts, the page budget, navigation, errors, shadow roots and frames |
 | `scripts/bench.mjs` | `npm run bench` (builds first): a 750,000-word page, a feed that keeps adding posts, a single-page app that navigates, text rewritten in place. Fails on a main-thread block over 250 ms and on the two dynamic-page bugs |
 | `scripts/screenshot.mjs` | Loads the built extension in headless Chromium and checks a sample article. Run with `npm run verify` |
