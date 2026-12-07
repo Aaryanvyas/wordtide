@@ -8,6 +8,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Optional sync of language, level, words per page, the on/off switch, turned-off sites, the Spanish variety and furigana across browsers, through the browser's own account. Off unless you turn it on. Word marks stay on this browser.
 - Swaps inside open shadow roots and same-origin frames, sharing one page of spacing and one cap. Closed shadow roots and cross-origin frames are left alone.
 - A Spanish variety in the popup and on the settings page: Spain or Latin America. Words that differ (such as computer, car and potato) follow the one you pick, and the page is tagged `es-ES` or `es-419`. Until you pick, the word list stays as it was. Word marks stay on the English word.
 - Furigana above Japanese words, turned on from the popup. The page updates without a reload.

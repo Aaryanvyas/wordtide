@@ -31,10 +31,10 @@ Words at your level can swap, and so can words you marked as still learning. "A 
 
 English to Spanish and English to Japanese only. One meaning per word, so a swap can be off for the sentence. Only the exact word swaps: "house" does, "houses" does not. Japanese is nouns and adjectives. The six levels are frequency bands. They are not CEFR or JLPT levels. Words that are not in the list stay as they are.
 
-No account and no analytics. wordtide makes no network requests. Settings and word marks stay on your device. The word lists ship inside the extension. The code is MIT. The lists are CC BY-SA 4.0, from FrequencyWords, WikDict, and JMdict. Attribution: https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE
+No wordtide account and no analytics. The extension makes no network requests of its own. Settings and word marks stay on your device. You can turn on sync so language, level, words per page, the on/off switch, turned-off sites, the Spanish variety and furigana follow you through your own browser account. Sync is off until you turn it on, and word marks are not copied. The word lists ship inside the extension. The code is MIT. The lists are CC BY-SA 4.0, from FrequencyWords, WikDict, and JMdict. Attribution: https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE
 ```
 
-1,978 characters, under both limits.
+2,240 characters, under both limits.
 
 ## Permissions
 
@@ -42,16 +42,19 @@ No account and no analytics. wordtide makes no network requests. Settings and wo
 
 - **storage.** Saves your level and word marks, plus the rest of your settings: language, Spanish variety, furigana, how many words to swap, on or off, and sites you turned off. See `src/lib/store.ts`.
 - **activeTab.** The popup reads the current site's host name for "Off on this site". See `src/entrypoints/popup/main.ts`, which takes the host name from the active tab's URL. The host name is saved only when you turn that site off.
-- **Pages, from the content script.** The content script swaps words in the text you are reading. `src/entrypoints/content/index.ts` sets `matches: ['<all_urls>']`. Chrome shows that as "Read and change all your data on all websites". Firefox shows it as "Access your data for all websites", and may ask you to allow the extension on sites before it runs. The script reads the page text in that tab, swaps words from the bundled list, and does not send the page anywhere. It does not run on the browser's own pages. You can turn it off for a site.
+- **Pages, from the content script.** The content script swaps words in the text you are reading, including open shadow roots and same-origin frames. `src/entrypoints/content/index.ts` sets `matches: ['<all_urls>']`, `allFrames: true`, and `matchAboutBlank: true`. Chrome shows that as "Read and change all your data on all websites". Firefox shows it as "Access your data for all websites", and may ask you to allow the extension on sites before it runs. The script reads the page text in that tab, swaps words from the bundled list, and does not send the page anywhere. It does not run on the browser's own pages. A cross-origin frame is left alone. You can turn it off for a site.
 
 ## Privacy
 
-wordtide has no server, no account, and no analytics. It makes no network requests. Nothing in `src/` calls `fetch`, `XMLHttpRequest`, `WebSocket`, or `sendBeacon`. The popup and the settings page link to this project on GitHub. Those pages open only when you click the link, and the click does not send your settings or word marks.
+wordtide has no server and no analytics. The extension makes no network requests of its own. Nothing in `src/` calls `fetch`, `XMLHttpRequest`, `WebSocket`, or `sendBeacon`. The popup and the settings page link to this project on GitHub. Those pages open only when you click the link, and the click does not send your settings or word marks.
 
-What is stored is in `browser.storage.local` only (`src/lib/store.ts`):
+What is stored in `browser.storage.local` (`src/lib/store.ts` and `src/lib/settings-sync.ts`):
 
 - `settings`: on or off, the sites you turned off (host names), how many words to swap (`low`, `medium`, or `high`), the language (`en-es` or `en-ja`), the Spanish variety when you set one (`es` for Spain or `latam` for Latin America; left unset keeps the list's own words), furigana on or off, and the level for each language. A level saved by version 0.1.0 is still read for Spanish.
-- `progress:en-es` and `progress:en-ja`: the English word, and `known` or `learning`.
+- `syncEnabled`: whether this browser copies settings. Off until you turn it on.
+- `progress:en-es` and `progress:en-ja`: the English word, and `known` or `learning`. These stay in `storage.local`. They are not copied.
+
+Sync is off on each browser until you turn it on. While it is off, nothing is written to `browser.storage.sync`. Turning it on copies the current settings through your own browser account (Chrome sync or Firefox sync): the fields in `settings` above, not your word marks. A later save of that whole settings object wins. Turning sync off stops further writes and leaves the copy already there. See `src/lib/sync.ts` and `src/lib/settings-sync.ts`.
 
 The text of a page, its address, and the sentence a word appeared in are not stored. The content script uses the text in the tab and does not write it (`src/entrypoints/content/index.ts`). A host name is stored only when you turn wordtide off for that site.
 
@@ -59,7 +62,7 @@ Export writes a JSON file you choose to save. Import reads a file you choose. Th
 
 Marks on the welcome-page demo stay on that page and are not written to storage. The language and level you pick there are saved, because those are your settings (`src/entrypoints/welcome/main.ts`).
 
-The background script opens the welcome page on a fresh install and does nothing else (`src/entrypoints/background.ts`).
+The background script opens the welcome page on a fresh install, and applies settings that arrive through browser sync. It does nothing else (`src/entrypoints/background.ts`).
 
 The Firefox manifest declares `data_collection_permissions: { required: ['none'] }` in `wxt.config.ts`.
 
@@ -76,7 +79,7 @@ The popup links to `NOTICE`. A modified word list has to stay under CC BY-SA 4.0
 
 `npm run verify` builds the extension, loads it in headless Chromium, and writes these files under `screenshots/`. The script is `scripts/screenshot.mjs`.
 
-Chrome needs 1280×800 or 640×400 pixels, PNG or JPEG, square corners, no padding, and at most 5 screenshots. The files below are smaller (the article and cards are 900×900, the popup is 300×400, settings is 900×1320, welcome is 900×1000). Resize or recapture them before upload. Firefox's Developer Hub has its own size check; confirm it there before upload.
+Chrome needs 1280×800 or 640×400 pixels, PNG or JPEG, square corners, no padding, and at most 5 screenshots. The files below are smaller (the article and cards are 900×900, the popup is 300×400, settings is 900×1680, welcome is 900×1000). Resize or recapture them before upload. Firefox's Developer Hub has its own size check; confirm it there before upload.
 
 Upload these five, after they fit the store:
 

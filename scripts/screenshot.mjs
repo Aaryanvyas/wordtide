@@ -144,10 +144,12 @@ await page.waitForFunction(everyLang, 'es', { timeout: 5000 }).catch(() => fail(
 
 // Options page: sites, words, export and import.
 const options = await context.newPage();
-await options.setViewportSize({ width: 900, height: 1320 });
+await options.setViewportSize({ width: 900, height: 1680 });
 await options.goto(`chrome-extension://${id}/options.html`);
 await options.waitForSelector('#known button');
 await options.locator('#variantRow').waitFor({ state: 'visible', timeout: 5000 }).catch(() => fail('Spanish variety hidden on the settings page'));
+if (await options.locator('#sync').isChecked()) fail('sync starts on');
+else console.log('sync starts off');
 await options.screenshot({ path: join(outDir, 'options.png') });
 await options.emulateMedia({ colorScheme: 'dark' });
 await options.screenshot({ path: join(outDir, 'options-dark.png') });

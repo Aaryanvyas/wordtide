@@ -1,18 +1,8 @@
 import enEs from '../packs/en-es.json';
 import enJa from '../packs/en-ja.json';
+import { type Level, type PackId, type SpanishVariant } from './pack-ids';
 
-/** Levels are frequency bands: 1 holds the most common words, 6 the rarest. */
-export const LEVELS = [1, 2, 3, 4, 5, 6] as const;
-export type Level = (typeof LEVELS)[number];
-
-/** Spain (`es`) or Latin America (`latam`). Absent means the pack's default `target`. */
-export type SpanishVariant = 'es' | 'latam';
-
-const SPANISH_VARIANTS: readonly SpanishVariant[] = ['es', 'latam'];
-
-export function isSpanishVariant(value: unknown): value is SpanishVariant {
-  return SPANISH_VARIANTS.some((variant) => variant === value);
-}
+export { isSpanishVariant, LEVELS, type Level, type PackId, type SpanishVariant } from './pack-ids';
 
 export interface Entry {
   /** Lowercase word as it appears on pages in the pack's source language. */
@@ -51,6 +41,4 @@ export function hasReadings(language: LanguagePack): boolean {
 export const PACKS = {
   'en-es': pack('en-es', 'English → Spanish', 'es', ENGLISH_WORD, enEs as Entry[]),
   'en-ja': pack('en-ja', 'English → Japanese', 'ja', ENGLISH_WORD, enJa as Entry[]),
-} satisfies Record<string, LanguagePack>;
-
-export type PackId = keyof typeof PACKS;
+} satisfies Record<PackId, LanguagePack>;
