@@ -57,7 +57,7 @@ const ext = await context.newPage();
 await ext.goto('chrome://extensions');
 const id = await ext.evaluate(async () => (await chrome.management.getAll()).find((e) => e.name === 'wordtide')?.id);
 await ext.goto(`chrome-extension://${id}/popup.html`);
-await ext.setViewportSize({ width: 300, height: 330 });
+await ext.setViewportSize({ width: 300, height: 400 });
 await ext.waitForFunction(() => document.getElementById('known')?.textContent === '1');
 await ext.selectOption('#level', '3');
 await ext.screenshot({ path: join(outDir, 'popup.png') });
@@ -72,6 +72,7 @@ const ja = await page.$$eval('.wordtide-word', (els) => els.map((el) => `${el.da
 console.log(`japanese swapped ${ja.length}: ${ja.join(', ')}`);
 if (ja.length < 3) fail('expected at least 3 Japanese swaps at level 1');
 await ext.locator('#furigana-row').waitFor({ state: 'visible', timeout: 5000 }).catch(() => fail('furigana switch hidden for Japanese'));
+await ext.locator('#variantRow').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('Spanish variety still shown for Japanese'));
 if (await page.locator('.wordtide-word ruby').count()) fail('ruby shown while furigana is off');
 await ext.setViewportSize({ width: 300, height: 400 });
 await ext.screenshot({ path: join(outDir, 'popup-japanese.png') });
@@ -115,12 +116,21 @@ await page.waitForFunction(() => !document.querySelector('.wordtide-word ruby'),
 await ext.selectOption('#pack', 'en-es');
 await page.waitForFunction(() => document.querySelector('.wordtide-word')?.lang === 'es', null, { timeout: 5000 }).catch(() => fail('page did not switch back to Spanish'));
 await ext.locator('#furigana-row').waitFor({ state: 'hidden', timeout: 5000 }).catch(() => fail('furigana switch still shown for Spanish'));
+await ext.locator('#variantRow').waitFor({ state: 'visible', timeout: 5000 }).catch(() => fail('Spanish variety hidden for Spanish'));
+const everyLang = (lang) => [...document.querySelectorAll('.wordtide-word')].length > 0 && [...document.querySelectorAll('.wordtide-word')].every((el) => el.lang === lang);
+await ext.selectOption('#variant', 'es');
+await page.waitForFunction(everyLang, 'es-ES', { timeout: 5000 }).catch(() => fail('Spain did not tag every swapped word es-ES'));
+await ext.selectOption('#variant', 'latam');
+await page.waitForFunction(everyLang, 'es-419', { timeout: 5000 }).catch(() => fail('Latin America did not tag every swapped word es-419'));
+await ext.selectOption('#variant', '');
+await page.waitForFunction(everyLang, 'es', { timeout: 5000 }).catch(() => fail('clearing the variety did not restore lang es'));
 
 // Options page: sites, words, export and import.
 const options = await context.newPage();
-await options.setViewportSize({ width: 900, height: 1250 });
+await options.setViewportSize({ width: 900, height: 1320 });
 await options.goto(`chrome-extension://${id}/options.html`);
 await options.waitForSelector('#known button');
+await options.locator('#variantRow').waitFor({ state: 'visible', timeout: 5000 }).catch(() => fail('Spanish variety hidden on the settings page'));
 await options.screenshot({ path: join(outDir, 'options.png') });
 await options.emulateMedia({ colorScheme: 'dark' });
 await options.screenshot({ path: join(outDir, 'options-dark.png') });

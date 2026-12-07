@@ -23,7 +23,7 @@ Use this for the Chrome Web Store detailed description (the dashboard accepts 16
 ```text
 You read an English page as usual. wordtide swaps a few words into Spanish or Japanese. The words it does not swap stay in English. Hover a swapped word to see the English. Click it to see the word and the English, and, for Japanese, the kana reading. Mark it "I know it" and that word stops swapping on every site. Mark it "Still learning" and it keeps showing.
 
-From the toolbar icon you pick the language, turn wordtide on or off, turn it off on this site, set your level, and choose how many words to swap. Each language keeps its own level and its own marks. The settings page lists the sites you turned off and the words you marked. You can export or import that as a file, or forget the words in one language.
+From the toolbar icon you pick the language. For Spanish you can choose Spain or Latin America: a few everyday words change, and your marks stay on the English word. You turn wordtide on or off, turn it off on this site, set your level, and choose how many words to swap. For Japanese you can turn furigana on. Each language keeps its own level and its own marks. The settings page lists the sites you turned off and the words you marked. You can export or import that as a file, or forget the words in one language.
 
 Your level moves up when at least 10 of the words you marked at that level are known, and they are 80% or more of your marks there. It does not move you down on its own. You can change the level yourself.
 
@@ -34,13 +34,13 @@ English to Spanish and English to Japanese only. One meaning per word, so a swap
 No account and no analytics. wordtide makes no network requests. Settings and word marks stay on your device. The word lists ship inside the extension. The code is MIT. The lists are CC BY-SA 4.0, from FrequencyWords, WikDict, and JMdict. Attribution: https://github.com/Jatinprajapati7869/wordtide/blob/main/NOTICE
 ```
 
-1,814 characters, under both limits.
+1,978 characters, under both limits.
 
 ## Permissions
 
 `wxt.config.ts` declares `storage` and `activeTab` only. There is no separate host-permission list there. The content script match is what browsers treat as access to every site.
 
-- **storage.** Saves your level and word marks, plus the rest of your settings: language, how many words to swap, on or off, and sites you turned off. See `src/lib/store.ts`.
+- **storage.** Saves your level and word marks, plus the rest of your settings: language, Spanish variety, furigana, how many words to swap, on or off, and sites you turned off. See `src/lib/store.ts`.
 - **activeTab.** The popup reads the current site's host name for "Off on this site". See `src/entrypoints/popup/main.ts`, which takes the host name from the active tab's URL. The host name is saved only when you turn that site off.
 - **Pages, from the content script.** The content script swaps words in the text you are reading. `src/entrypoints/content/index.ts` sets `matches: ['<all_urls>']`. Chrome shows that as "Read and change all your data on all websites". Firefox shows it as "Access your data for all websites", and may ask you to allow the extension on sites before it runs. The script reads the page text in that tab, swaps words from the bundled list, and does not send the page anywhere. It does not run on the browser's own pages. You can turn it off for a site.
 
@@ -50,7 +50,7 @@ wordtide has no server, no account, and no analytics. It makes no network reques
 
 What is stored is in `browser.storage.local` only (`src/lib/store.ts`):
 
-- `settings`: on or off, the sites you turned off (host names), how many words to swap (`low`, `medium`, or `high`), the language (`en-es` or `en-ja`), and the level for each language. A level saved by version 0.1.0 is still read for Spanish.
+- `settings`: on or off, the sites you turned off (host names), how many words to swap (`low`, `medium`, or `high`), the language (`en-es` or `en-ja`), the Spanish variety when you set one (`es` for Spain or `latam` for Latin America; left unset keeps the list's own words), furigana on or off, and the level for each language. A level saved by version 0.1.0 is still read for Spanish.
 - `progress:en-es` and `progress:en-ja`: the English word, and `known` or `learning`.
 
 The text of a page, its address, and the sentence a word appeared in are not stored. The content script uses the text in the tab and does not write it (`src/entrypoints/content/index.ts`). A host name is stored only when you turn wordtide off for that site.
@@ -76,13 +76,13 @@ The popup links to `NOTICE`. A modified word list has to stay under CC BY-SA 4.0
 
 `npm run verify` builds the extension, loads it in headless Chromium, and writes these files under `screenshots/`. The script is `scripts/screenshot.mjs`.
 
-Chrome needs 1280×800 or 640×400 pixels, PNG or JPEG, square corners, no padding, and at most 5 screenshots. The files below are smaller (the article and cards are 900×900, the popup is 300×330, settings is 900×1250, welcome is 900×1000). Resize or recapture them before upload. Firefox's Developer Hub has its own size check; confirm it there before upload.
+Chrome needs 1280×800 or 640×400 pixels, PNG or JPEG, square corners, no padding, and at most 5 screenshots. The files below are smaller (the article and cards are 900×900, the popup is 300×400, settings is 900×1320, welcome is 900×1000). Resize or recapture them before upload. Firefox's Developer Hub has its own size check; confirm it there before upload.
 
 Upload these five, after they fit the store:
 
 - [ ] `screenshots/article-swapped.png` — Spanish words swapped into the sample article.
 - [ ] `screenshots/word-card.png` — the card, with the English and "I know it" / "Still learning".
-- [ ] `screenshots/popup.png` — language, on/off, off on this site, level, words per page, and counts.
+- [ ] `screenshots/popup.png` — language, Spanish variety, on/off, off on this site, level, words per page, and counts.
 - [ ] `screenshots/word-card-japanese.png` — the same card with the kana reading.
 - [ ] `screenshots/options.png` — sites you turned off, marked words, export, and import.
 
