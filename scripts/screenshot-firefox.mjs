@@ -57,6 +57,18 @@ export async function runFirefoxCheck({ outDir, extension, url }) {
       return card && !card.hidden;
     }`);
     await shot('word-card.png');
+    const speakLabel = await session.eval(`{
+      const btn = document.querySelector('wordtide-card')?.shadowRoot?.querySelector('button.speak');
+      if (!btn || btn.hidden || getComputedStyle(btn).display === 'none') return null;
+      return btn.getAttribute('aria-label');
+    }`);
+    if (speakLabel) {
+      if (!speakLabel.startsWith('Pronounce ')) fail(`pronounce button has no accessible name: ${speakLabel}`);
+      await session.eval(`document.querySelector('wordtide-card').shadowRoot.querySelector('button.speak').click()`);
+      console.log(`pronounce button visible (${speakLabel})`);
+    } else {
+      console.log('pronounce button hidden (this browser has no matching voice)');
+    }
     await session.eval(`document.querySelector('wordtide-card').shadowRoot.querySelector('button.known').click()`);
     await session.wait(`return !document.querySelector('.wordtide-word[data-source="' + arguments[0] + '"]')`, 10_000, source);
     const sourcesAfter = await session.eval(`return [...document.querySelectorAll('.wordtide-word')].map((el) => el.dataset.source)`);
