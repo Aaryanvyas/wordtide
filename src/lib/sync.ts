@@ -1,4 +1,4 @@
-import { isSpanishVariant, LEVELS, PACK_IDS, type Level, type PackId, type SpanishVariant } from './pack-ids';
+import { readVariants, LEVELS, PACK_IDS, type Level, type PackId, type SavedVariants, type Variant } from './pack-ids';
 import { readSchedule, type ReviewMap, type Schedule } from './review';
 import { normalizeHost } from './sites';
 import type { Stored } from './settings-sync';
@@ -29,8 +29,10 @@ export interface SyncableSettings {
   density: Density;
   pack: PackId;
   levels: Partial<Record<PackId, Level>>;
-  /** Spain or Latin America. Absent keeps the list's own words. */
-  variant?: SpanishVariant;
+  /** Spain or Latin America, the older single choice. Also sent so a browser on an older version still finds it. */
+  variant?: Variant;
+  /** The regional choice of each language. Absent when none was chosen. */
+  variants?: SavedVariants;
   furigana: boolean;
 }
 
@@ -122,7 +124,9 @@ export function toSyncable(stored: Stored): SyncableSettings {
     levels: { ...rest.levels },
     furigana: rest.furigana === true,
   };
-  if (isSpanishVariant(rest.variant)) settings.variant = rest.variant;
+  const variants = readVariants(rest.variants, rest.variant);
+  if (Object.keys(variants).length) settings.variants = variants;
+  if (variants['en-es']) settings.variant = variants['en-es'];
   if (level !== undefined && settings.levels['en-es'] === undefined) settings.levels = { ...settings.levels, 'en-es': level };
   return settings;
 }
@@ -157,8 +161,17 @@ function readSettings(value: unknown): SyncableSettings | null {
     if (level !== undefined) levels[id] = level;
   }
 
-  const variant = isSpanishVariant(value.variant) ? value.variant : undefined;
-  return { enabled: value.enabled, disabledSites, density, pack, levels, furigana: value.furigana === true, ...(variant ? { variant } : {}) };
+  const variants = readVariants(value.variants, value.variant);
+  return {
+    enabled: value.enabled,
+    disabledSites,
+    density,
+    pack,
+    levels,
+    furigana: value.furigana === true,
+    ...(Object.keys(variants).length ? { variants } : {}),
+    ...(variants['en-es'] ? { variant: variants['en-es'] } : {}),
+  };
 }
 
 /**

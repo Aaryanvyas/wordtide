@@ -8,6 +8,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- English to Portuguese word list of 4,000 nouns and adjectives in the same six frequency levels as Spanish, built from FrequencyWords and WikDict. The list is Brazilian by default, and the popup and settings page offer Brazil or Portugal: about 50 everyday words (bus is ônibus or autocarro, juice is suco or sumo) change. The swap is the bare word, without an article or gender agreement.
 - A review list for words you marked "Still learning". The popup shows "Review N due" and opens a page that shows one word at a time: reveal the English, then "Got it" or "Again". A right answer waits 1, 2, 4, 8, then 16 days; "Again" goes back to 1 day; six right answers in a row mark the word known. The schedule is saved with your marks, in backups, and in word-mark sync (a few bytes per learning word).
 - English to Italian word list of 4,000 nouns and adjectives, in the same six frequency levels as Spanish, built from FrequencyWords and WikDict. The swap is the bare word, without an article or gender agreement.
 - Store submission kit for Chrome, Firefox and Edge: five 1280×800 store screenshots, a 440×280 promo tile and a 300×300 logo in `docs/store-assets/` (rebuilt with `npm run store-assets`), per-store listing text, permission justifications and a submission checklist in `docs/store-listing.md`, and `npm run zip:edge` for the Edge package.

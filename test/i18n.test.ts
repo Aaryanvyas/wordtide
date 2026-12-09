@@ -76,6 +76,7 @@ describe('packLabel()', () => {
     expect(packLabel('en-ja')).toBe('English → Japanese');
     expect(packLabel('en-de')).toBe('English → German');
     expect(packLabel('en-it')).toBe('English → Italian');
+    expect(packLabel('en-pt')).toBe('English → Portuguese');
   });
 });
 

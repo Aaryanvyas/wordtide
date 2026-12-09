@@ -14,7 +14,7 @@ Swap a few words on the pages you already read into the language you're learning
 </p>
 
 > **Test version.** This is a one-week experiment to find out whether people keep it switched on.
-> It ships English → Spanish, English → French, English → Japanese, English → German and English → Italian, the word lists have rough edges, and nothing is on a store yet.
+> It ships English → Spanish, English → French, English → Japanese, English → German, English → Italian and English → Portuguese, the word lists have rough edges, and nothing is on a store yet.
 
 ## What it does
 
@@ -29,7 +29,7 @@ Japanese it is "My **父親** told a story...", and the card shows the reading (
 
 The popup has a language picker, an on/off switch, a per-site switch (turning it off on www.example.com turns it off on example.com too), your level (kept separately for each language), how many words to swap
 per page, how many words you know and are learning, how many you saw and marked known today and this week, and, for Japanese, a switch for furigana. For Spanish it also lets you choose Spain or Latin America. A few everyday words
-then change (computer is ordenador or computadora). Your word marks stay on the English word.
+then change (computer is ordenador or computadora). For Portuguese you choose Brazil or Portugal (bus is ônibus or autocarro). Your word marks stay on the English word.
 
 Press **Alt+Shift+W** to turn wordtide off or on. The popup's On checkbox follows. Change the shortcut at
 `chrome://extensions/shortcuts` (Chrome or Edge), or in Firefox at `about:addons` → the gear next to wordtide →
@@ -37,7 +37,7 @@ Manage Extension Shortcuts.
 
 ## How the levels work
 
-The Spanish list has about 3,800 words, grouped into six levels by how common they are in English. The French, German and Italian lists each have 4,000 nouns and adjectives in those same bands. The Japanese list has about 1,900 of the Spanish list's words, grouped the same way, in the same proportions. The examples are for Spanish:
+The Spanish list has about 3,800 words, grouped into six levels by how common they are in English. The French, German, Italian and Portuguese lists each have 4,000 nouns and adjectives in those same bands. The Japanese list has about 1,900 of the Spanish list's words, grouped the same way, in the same proportions. The examples are for Spanish:
 
 | Level | Words | Examples |
 | --- | --- | --- |
@@ -93,7 +93,7 @@ is built by `scripts/build_pack.py` from [FrequencyWords](https://github.com/her
 (OpenSubtitles frequencies, English and Spanish) and [WikDict](https://www.wikdict.com/) (Wiktionary translations).
 The French list is built by `scripts/build_pack_fr.py` from the same projects (English and French
 frequencies, and WikDict en-fr / fr-en). The German list is built by `scripts/build_pack_de.py` from the same FrequencyWords project (English and German)
-and WikDict (English to German). The Italian list is built by `scripts/build_pack_it.py` from the same projects (English and Italian frequencies, and WikDict en-it / it-en). The Japanese list is built by `scripts/build_pack_ja.py` from [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)
+and WikDict (English to German). The Italian list is built by `scripts/build_pack_it.py` from the same projects (English and Italian frequencies, and WikDict en-it / it-en). The Portuguese list is built by `scripts/build_pack_pt.py` from the same projects (English, Brazilian Portuguese and Portugal Portuguese frequencies, and WikDict en-pt / pt-en). The Japanese list is built by `scripts/build_pack_ja.py` from [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)
 (© the Electronic Dictionary Research and Development Group, CC BY-SA 4.0).
 See `NOTICE` for attribution and what was changed. To rebuild them:
 
@@ -124,6 +124,13 @@ curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/cont
 curl -LO https://download.wikdict.com/dictionaries/sqlite/2/en-it.sqlite3
 curl -LO https://download.wikdict.com/dictionaries/sqlite/2/it-en.sqlite3
 npm run build:pack:it -- en_50k.txt en-it.sqlite3 it-en.sqlite3 it_50k.txt
+
+# Portuguese: Brazil frequency first, then Portugal
+curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/pt_br/pt_br_50k.txt
+curl -LO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/pt/pt_50k.txt
+curl -LO https://download.wikdict.com/dictionaries/sqlite/2/en-pt.sqlite3
+curl -LO https://download.wikdict.com/dictionaries/sqlite/2/pt-en.sqlite3
+npm run build:pack:pt -- en_50k.txt en-pt.sqlite3 pt-en.sqlite3 pt_br_50k.txt pt_50k.txt
 ```
 
 ## Store listing
@@ -148,5 +155,6 @@ Bug reports, bad-swap reports and language packs are welcome. See [CONTRIBUTING.
 - Italian is the same: the bare dictionary word, with no article. An adjective is its masculine singular form ("piccolo"), so it will not agree with the noun it sits next to. The Italian dictionary data is thinner than the others, so the list has had a lighter automatic check and a longer hand-reviewed set of drops (`scripts/en-it-overrides.json`). No native speaker has reviewed it yet.
 - Japanese is nouns and adjectives only, and some picks are the formal word rather than the everyday one. The card always shows the kana reading. Furigana above the word stays off until you turn it on in the popup.
 - German nouns are shown without their article, so the gender is not on the page ("Haus", not "das Haus"). Compounds stay one word ("Handschuh"). Verbs, including separable verbs, are left out.
+- Portuguese is the bare dictionary word, with no article. An adjective is its masculine singular form ("pequeno"), so it will not agree with the noun it sits next to. The list is Brazilian by default, and about 50 words have a Portugal form (`scripts/en-pt-variants.json`). Only single words are listed, so pairs such as "café da manhã" and "pequeno-almoço" are left out, and pairs that differ only in older Portugal spellings (such as arquitectura) are not variants. WikDict is thin for Portuguese, so the list has had a long hand-reviewed set of drops and additions (`scripts/en-pt-overrides.json`). Levels 1 to 3 were read word by word and levels 4 to 6 skimmed. No native speaker has reviewed it yet.
 - Regular Spanish noun plurals swap ("houses" becomes "casas"). Irregular plurals, verbs, and the other languages stay exact: "children" does not swap.
 - The frequency list comes from film subtitles, so it leans conversational.

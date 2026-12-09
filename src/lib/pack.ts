@@ -3,9 +3,10 @@ import enEs from '../packs/en-es.json';
 import enFr from '../packs/en-fr.json';
 import enIt from '../packs/en-it.json';
 import enJa from '../packs/en-ja.json';
-import { type Level, type PackId, type SpanishVariant } from './pack-ids';
+import enPt from '../packs/en-pt.json';
+import { type Level, type PackId, type Variant } from './pack-ids';
 
-export { isSpanishVariant, LEVELS, type Level, type PackId, type SpanishVariant } from './pack-ids';
+export { isVariant, LEVELS, type Level, type PackId, type Variant, variantsFor } from './pack-ids';
 
 export interface Entry {
   /** Lowercase word as it appears on pages in the pack's source language. */
@@ -17,8 +18,8 @@ export interface Entry {
   partOfSpeech: 'noun' | 'verb' | 'adjective' | 'other';
   /** How to read `target` aloud, for scripts that need it (kana for Japanese). Absent when the target is already how it sounds. */
   reading?: string;
-  /** Regional Spanish words. `target` stays the default when the reader has not chosen a variety. */
-  variants?: Record<SpanishVariant, string>;
+  /** Regional words, Spain and Latin America for Spanish or Brazil and Portugal for Portuguese. `target` stays the default when the reader has not chosen a variety. */
+  variants?: Partial<Record<Variant, string>>;
 }
 
 export interface LanguagePack {
@@ -49,4 +50,5 @@ export const PACKS = {
   'en-ja': pack('en-ja', 'English → Japanese', 'ja', ENGLISH_WORD, enJa as Entry[]),
   'en-de': pack('en-de', 'English → German', 'de', ENGLISH_WORD, enDe as Entry[]),
   'en-it': pack('en-it', 'English → Italian', 'it', ENGLISH_WORD, enIt as Entry[]),
+  'en-pt': pack('en-pt', 'English → Portuguese', 'pt-BR', ENGLISH_WORD, enPt as Entry[]),
 } satisfies Record<PackId, LanguagePack>;

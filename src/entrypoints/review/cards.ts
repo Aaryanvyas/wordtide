@@ -1,6 +1,6 @@
 import { dueWords, type ReviewMap } from '@/lib/review';
 import { regionalForm, type Progress } from '@/lib/swap';
-import type { LanguagePack, SpanishVariant } from '@/lib/pack';
+import type { LanguagePack, Variant } from '@/lib/pack';
 
 /** One word to review: what is shown first, and the English word that is the answer. */
 export interface ReviewCard {
@@ -13,8 +13,8 @@ export interface ReviewCard {
   reading?: string;
 }
 
-/** Every due word the pack still has, in review order. The Spanish variety picks the form shown, as on pages. */
-export function reviewCards(pack: LanguagePack, progress: Progress, review: ReviewMap, variant: SpanishVariant | undefined, now: number): ReviewCard[] {
+/** Every due word the pack still has, in review order. The regional variety picks the form shown, as on pages. */
+export function reviewCards(pack: LanguagePack, progress: Progress, review: ReviewMap, variant: Variant | undefined, now: number): ReviewCard[] {
   return dueWords(progress, review, now).flatMap((word) => {
     const entry = pack.entries.get(word);
     if (!entry) return [];
