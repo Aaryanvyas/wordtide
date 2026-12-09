@@ -6,6 +6,10 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- A Furigana switch on the settings page, in the Reading section. Like the popup's switch, it only shows when Japanese is chosen.
+
 ### Fixed
 
 - On the settings page, a word search that matches nothing now says "No matches" instead of "None yet". The sites list still says "None yet" when it is empty.
