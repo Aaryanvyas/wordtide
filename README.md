@@ -129,8 +129,6 @@ Text for the Chrome Web Store and Firefox Add-ons, including each permission and
 3. A review list of the words you're learning.
 4. More languages, chosen by whoever turns up to help. See [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-language-pack).
 
-The full plan, with phases, milestones and the growth math, is in [docs/ROADMAP.md](docs/ROADMAP.md). A study of the competing extensions is in [docs/competitive-analysis.md](docs/competitive-analysis.md).
-
 ## Contributing
 
 Bug reports, bad-swap reports and language packs are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
