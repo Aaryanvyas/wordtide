@@ -1,8 +1,0 @@
-Source: https://github.com/LottieFiles/motion-design-skill
-Commit: d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb
-Path: skills/motion-design
-License: MIT (LICENSE in this folder). Copyright (c) 2025 LottieFiles
-Copied: 2026-11-23
-
-SKILL.md, director/, patterns/, reference/, and LICENSE are unmodified upstream
-files. The same bytes are in .claude/skills/motion-design/.
