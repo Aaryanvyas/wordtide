@@ -2,6 +2,18 @@ import { defineConfig } from 'vitest/config';
 
 // Same @ alias as WXT, so tests can import content scripts that import lib modules.
 export default defineConfig({
-  test: { environment: 'jsdom' },
+  // .agents/** holds agent skill support files, including their own test
+  // suites that only run inside the skill repos they come from.
+  test: {
+    environment: 'jsdom',
+    exclude: [
+      '**/node_modules/**',
+      '**/dist/**',
+      '**/cypress/**',
+      '**/.{idea,git,cache,output,temp}/**',
+      '**/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*',
+      '.agents/**',
+    ],
+  },
   resolve: { alias: { '@': new URL('./src', import.meta.url).pathname } },
 });
