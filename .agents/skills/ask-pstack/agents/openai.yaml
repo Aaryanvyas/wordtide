@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ask Pstack"
+  short_description: "Pick and run the pstack skills for this task"
+policy:
+  allow_implicit_invocation: false
