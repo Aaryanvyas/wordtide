@@ -766,6 +766,17 @@
     "message": "Unless you turn on sync in settings. That copies them through your browser account. Word marks have their own switch.",
     "description": "Welcome page: privacy point text."
   },
+  "badgeDue": {
+    "message": "$COUNT$ words due for review",
+    "description": "Toolbar icon tooltip when two or more words are due for review. $COUNT$ is the number.",
+    "placeholders": {
+      "count": { "content": "$1", "example": "3" }
+    }
+  },
+  "badgeDueOne": {
+    "message": "1 word due for review",
+    "description": "Toolbar icon tooltip when one word is due for review."
+  },
   "popupStreak": {
     "message": "day streak",
     "description": "Popup: label after the current consecutive-day count."
