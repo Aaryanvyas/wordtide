@@ -766,6 +766,14 @@
     "message": "Unless you turn on sync in settings. That copies them through your browser account. Word marks have their own switch.",
     "description": "Welcome page: privacy point text."
   },
+  "popupStreak": {
+    "message": "day streak",
+    "description": "Popup: label after the current consecutive-day count."
+  },
+  "popupBestStreak": {
+    "message": "best",
+    "description": "Popup: label before the longest streak."
+  },
   "reviewSeeEnglish": {
     "message": "See English",
     "description": "Review page: show the English word first, then recall the word in the language being learned."
