@@ -30,13 +30,17 @@ export function actionButton(label: string, title: string): HTMLButtonElement {
   return Object.assign(document.createElement('button'), { type: 'button', textContent: label, title, ariaLabel: title });
 }
 
+export interface WordRowOptions {
+  onTakeBack: (word: string) => void;
+  pack?: LanguagePack;
+  variant?: Variant;
+}
+
 /** One row: the English word and its swapped form when known in the current pack, its Known or Still learning tag, and a button that takes the mark back. */
 function wordRow(
   word: string,
   state: WordState,
-  onTakeBack: (word: string) => void,
-  pack?: LanguagePack,
-  variant?: Variant,
+  { onTakeBack, pack, variant }: WordRowOptions,
 ): HTMLLIElement {
   const li = document.createElement('li');
   const name = Object.assign(document.createElement('strong'), { textContent: word, lang: 'en' });
@@ -74,10 +78,9 @@ export function renderMarkedWords(
   root: ParentNode,
   progress: Progress,
   query: string,
-  onTakeBack: (word: string) => void,
-  pack?: LanguagePack,
-  variant?: Variant,
+  options: WordRowOptions,
 ): void {
+  const { pack, variant } = options;
   let all = 0;
   for (const state of ['known', 'learning'] as const) {
     const words = matchingWords(progress, state, query, pack, variant);
@@ -86,7 +89,7 @@ export function renderMarkedWords(
     if (!(count instanceof HTMLElement) || !(list instanceof HTMLElement)) throw new Error(`the ${state} list is missing from the settings page`);
     count.textContent = String(words.length);
     all += words.length;
-    list.replaceChildren(...words.map((word) => wordRow(word, state, onTakeBack, pack, variant)));
+    list.replaceChildren(...words.map((word) => wordRow(word, state, options)));
     list.toggleAttribute('data-searching', query.trim() !== '');
   }
   const allCount = root.querySelector('#all-count');

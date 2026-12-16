@@ -40,14 +40,14 @@ describe('the word lists on the settings page', () => {
   });
 
   it('narrows both lists, updates the counts, and brings everything back when the box is cleared', () => {
-    renderMarkedWords(document, progress, 'do', () => {});
+    renderMarkedWords(document, progress, 'do', { onTakeBack: () => {} });
     expect(words('known')).toEqual([]);
     expect(words('learning')).toEqual(['dog', 'door']);
     expect(count('known')).toBe('0');
     expect(count('learning')).toBe('2');
     expect(count('all')).toBe('2');
 
-    renderMarkedWords(document, progress, '', () => {});
+    renderMarkedWords(document, progress, '', { onTakeBack: () => {} });
     expect(words('known')).toEqual(['apple', 'horse', 'house']);
     expect(words('learning')).toEqual(['dog', 'door']);
     expect(count('known')).toBe('3');
@@ -56,7 +56,7 @@ describe('the word lists on the settings page', () => {
   });
 
   it('leaves a list empty when nothing matches, which is what shows the empty message', () => {
-    renderMarkedWords(document, progress, 'zzz', () => {});
+    renderMarkedWords(document, progress, 'zzz', { onTakeBack: () => {} });
     for (const id of ['known', 'learning']) {
       const list = document.getElementById(id)!;
       expect(list.childElementCount).toBe(0);
@@ -68,7 +68,7 @@ describe('the word lists on the settings page', () => {
 
   it('still takes a mark back from a word the search left on screen', () => {
     const taken: string[] = [];
-    renderMarkedWords(document, progress, 'hou', (word) => taken.push(word));
+    renderMarkedWords(document, progress, 'hou', { onTakeBack: (word) => taken.push(word) });
     const row = document.querySelector('#known li')!;
     expect(row.querySelector('strong')!.textContent).toBe('house');
     expect(row.querySelector('.tag')!.textContent).toBe('Known');
@@ -81,12 +81,12 @@ describe('the word lists on the settings page', () => {
   });
 
   it('tags each word with its list', () => {
-    renderMarkedWords(document, progress, 'do', () => {});
+    renderMarkedWords(document, progress, 'do', { onTakeBack: () => {} });
     expect([...document.querySelectorAll('#learning .tag')].map((tag) => tag.textContent)).toEqual(['Still learning', 'Still learning']);
   });
 
   it('shows the swapped Spanish word next to the English word and searches by it', () => {
-    renderMarkedWords(document, { house: 'known' }, '', () => {}, PACKS['en-es']);
+    renderMarkedWords(document, { house: 'known' }, '', { onTakeBack: () => {}, pack: PACKS['en-es'] });
     const row = document.querySelector('#known li')!;
     expect(row.querySelector('strong')!.textContent).toBe('house');
     expect(row.querySelector('strong')!.getAttribute('lang')).toBe('en');
@@ -96,25 +96,25 @@ describe('the word lists on the settings page', () => {
     expect(row.querySelector('.word-reading')).toBeNull();
     expect(row.querySelector('button')!.getAttribute('aria-label')).toBe('Take back the mark on “house”');
 
-    renderMarkedWords(document, { house: 'known', dog: 'learning' }, 'cas', () => {}, PACKS['en-es']);
+    renderMarkedWords(document, { house: 'known', dog: 'learning' }, 'cas', { onTakeBack: () => {}, pack: PACKS['en-es'] });
     expect(words('known')).toEqual(['house']);
     expect(words('learning')).toEqual([]);
   });
 
   it('follows Spain versus Latin America variants for Spanish rows', () => {
-    renderMarkedWords(document, { car: 'known' }, '', () => {}, PACKS['en-es'], 'es');
+    renderMarkedWords(document, { car: 'known' }, '', { onTakeBack: () => {}, pack: PACKS['en-es'], variant: 'es' });
     let shown = document.querySelector('#known li .word-target')!;
     expect(shown.textContent).toBe('coche');
     expect(shown.getAttribute('lang')).toBe('es-ES');
 
-    renderMarkedWords(document, { car: 'known' }, '', () => {}, PACKS['en-es'], 'latam');
+    renderMarkedWords(document, { car: 'known' }, '', { onTakeBack: () => {}, pack: PACKS['en-es'], variant: 'latam' });
     shown = document.querySelector('#known li .word-target')!;
     expect(shown.textContent).toBe('carro');
     expect(shown.getAttribute('lang')).toBe('es-419');
   });
 
   it('shows the Japanese word and kana reading with Japanese language tags', () => {
-    renderMarkedWords(document, { house: 'learning' }, '', () => {}, PACKS['en-ja']);
+    renderMarkedWords(document, { house: 'learning' }, '', { onTakeBack: () => {}, pack: PACKS['en-ja'] });
     const row = document.querySelector('#learning li')!;
     expect(row.querySelector('strong')!.textContent).toBe('house');
     const shown = row.querySelector('.word-target')!;
@@ -127,7 +127,7 @@ describe('the word lists on the settings page', () => {
 
   it('shows only the English word when a marked word is no longer in the pack', () => {
     const taken: string[] = [];
-    renderMarkedWords(document, { obsoleteword: 'known' }, '', (word) => taken.push(word), PACKS['en-es']);
+    renderMarkedWords(document, { obsoleteword: 'known' }, '', { onTakeBack: (word) => taken.push(word), pack: PACKS['en-es'] });
     const row = document.querySelector('#known li')!;
     expect(row.querySelector('strong')!.textContent).toBe('obsoleteword');
     expect(row.querySelector('.word-target')).toBeNull();
@@ -152,21 +152,21 @@ describe('the empty message in the settings stylesheet', () => {
   });
 
   it('says "No matches" on empty word lists while a search is active, and "None yet" on the sites list', () => {
-    renderMarkedWords(document, progress, 'zzz', () => {});
+    renderMarkedWords(document, progress, 'zzz', { onTakeBack: () => {} });
     expect(emptyMessage('known')).toBe('"No matches"');
     expect(emptyMessage('learning')).toBe('"No matches"');
     expect(emptyMessage('sites')).toBe('"None yet"');
   });
 
   it('goes back to "None yet" on empty word lists once the search is cleared', () => {
-    renderMarkedWords(document, {}, '', () => {});
+    renderMarkedWords(document, {}, '', { onTakeBack: () => {} });
     expect(emptyMessage('known')).toBe('"None yet"');
     expect(emptyMessage('learning')).toBe('"None yet"');
 
-    renderMarkedWords(document, {}, 'zzz', () => {});
+    renderMarkedWords(document, {}, 'zzz', { onTakeBack: () => {} });
     expect(emptyMessage('known')).toBe('"No matches"');
 
-    renderMarkedWords(document, {}, '  ', () => {});
+    renderMarkedWords(document, {}, '  ', { onTakeBack: () => {} });
     expect(emptyMessage('known')).toBe('"None yet"');
     expect(emptyMessage('learning')).toBe('"None yet"');
   });
