@@ -57,6 +57,7 @@ No code to write? You can still help by reviewing a word list in a language you 
 | --- | --- |
 | `npm run dev` / `npm run dev:firefox` | Live-reloading dev browser |
 | `npm test` | Unit tests (vitest) |
+| `npm run test:coverage` | Unit test coverage table for `src/lib/` |
 | `npm run typecheck` | Strict TypeScript check |
 | `npm run lint:words` | Lints every bundled word list in `src/packs/`; fails on duplicate sources, empty fields, surrounding spaces, non-lowercase sources, levels outside 1–6, or unknown parts of speech |
 | `npm run build` | Builds `output/chrome-mv3`, `output/firefox-mv3` and both zips |
