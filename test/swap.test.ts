@@ -24,6 +24,27 @@ const swapped = (text: string, opts: { level?: 1 | 2 | 3; progress?: Progress; d
   createPlanner(pack, { level: 1, progress: {}, density: 'high', ...opts })(text).map((s) => s.shown);
 
 describe('createPlanner', () => {
+  const originals = (text: string) =>
+    createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' })(text).map((s) => s.original);
+
+  it.each(['father-in-law', 'well-known', 'brother-in-law', 'house‐dog', 'dog‑house', 'a-house-b'])(
+    'leaves every part of %s alone',
+    (compound) => {
+      expect(originals(compound)).toEqual([]);
+    },
+  );
+
+  it('still swaps beside spaced hyphens, dashes and numeric ranges', () => {
+    expect(originals('house - the')).toEqual(['house']);
+    expect(originals('time—and')).toEqual(['time']);
+    expect(originals('and–house')).toEqual(['house']);
+    expect(originals('3-4 houses')).toEqual(['houses']);
+  });
+
+  it('counts compound parts towards the gap between swaps', () => {
+    expect(originals('house father-in-law father-in-law father-in-law house')).toEqual(['house', 'house']);
+  });
+
   it('swaps words at your level and leaves easier and harder words alone', () => {
     expect(swapped('the house in the city by the mountain', { level: 2 })).toEqual(['ciudad']);
   });
@@ -166,6 +187,22 @@ describe('createPlanner', () => {
     expect(plan().map((s) => [s.shown, s.lang, s.entry.source])).toEqual([['computadora', 'es', 'computer']]);
     expect(plan('es').map((s) => [s.shown, s.lang])).toEqual([['ordenador', 'es-ES']]);
     expect(plan('latam').map((s) => [s.shown, s.lang])).toEqual([['computadora', 'es-419']]);
+  });
+
+  it('treats curly-apostrophe possessives the same as straight-apostrophe ones', () => {
+    const straight = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' })("I met my friend's mother.");
+    const curly = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' })('I met my friend\u2019s mother.');
+    const modifier = createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' })('I met my friend\u02BCs mother.');
+    expect(straight.map((s) => s.original)).toEqual(curly.map((s) => s.original));
+    expect(curly.map((s) => s.original)).not.toContain('friend');
+    expect(modifier.map((s) => s.original)).not.toContain('friend');
+
+    const paddedPlan = (text: string) =>
+      createPlanner(PACKS['en-es'], { level: 1, progress: {}, density: 'high' })(text).map((s) => s.shown);
+    expect(paddedPlan("we don't")).toEqual(paddedPlan('we don\u2019t'));
+
+    const quoted = createPlanner(pack, { level: 1, progress: {}, density: 'high' })('say \u2018friend\u2019');
+    expect(quoted.map((s) => s.shown)).toEqual(['amigo']);
   });
 });
 
